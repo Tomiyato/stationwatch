@@ -93,8 +93,16 @@ test("special reports do not count", () => {
 
 test("every trained station has a sane threshold, the live neighbours it was trained on, and finite weights", () => {
   for (const [icao, m] of Object.entries(MODELS)) {
-    assert.ok(m.limit > 4 && m.limit < 15, `${icao} threshold ${m.limit}`);
+    for (const x of [m.limit, m.runningLimit]) assert.ok(x > 4 && x < 30, `${icao} threshold ${x}`);
+    assert.ok(m.high.w.length === m.neighbours.length + 3 && m.high.sd > 0 && m.high.w.every(Number.isFinite), icao);
     assert.ok(m.neighbours.length >= 4 && !m.neighbours.includes(icao), icao);
     for (const v of Object.values(m.views)) assert.ok(v.w.length === m.neighbours.length + 1 && [...v.w, ...v.sd].every(Number.isFinite), icao);
   }
+});
+
+test("new rule: warming spread over three hours is caught", () => {
+  const slow = structuredClone(paris), peak = Date.UTC(2026, 3, 10, 18) / 1000, high = Math.max(...slow.LFPG.filter(([t]) => day(t) === "2026-04-10").map((r) => r[1]));
+  const add = high + 3 - slow.LFPG.find(([t]) => t === peak)[1];
+  for (const r of slow.LFPG) if (r[0] <= peak && r[0] > peak - 10800) r[1] += add * (1 - (peak - r[0]) / 10800);
+  assert.equal(verdict(slow, "2026-04-10").status, "unusual");
 });

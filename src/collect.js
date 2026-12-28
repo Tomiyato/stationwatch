@@ -57,12 +57,13 @@ export function judge(S, model, day, over, step) {
   if (!d) return null;
   const own = S.R.slice(d.from, d.to), checked = own.filter((r) => r.med !== null).length;
   const high = own.reduce((a, b) => (b.v > a.v ? b : a));
-  const { top, at, all } = model ? dayScore(S, model.views, d, over) : { top: -99, at: null, all: [] };
-  const hit = model && top > model.limit ? S.R[at] : null;
+  const { top, at, all } = model ? dayScore(S, model, d, over) : { top: -99, at: null, all: [] };
+  const limit = model && (over ? model.limit : model.runningLimit);      // a day that is still running needs a clearer signal
+  const hit = model && top > limit ? S.R[at] : null;
   const rest = hit && own.filter((r) => !all.some((i) => Math.abs(S.R[i].t - r.t) <= 5400)).map((r) => r.v);
   const status = hit ? "unusual" : model && checked / (over ? 86400 / step : own.length) >= 0.6 ? "normal" : "insufficient";
   return { day, final: over, status, high: { t: high.t, v: high.v }, checked, readings: own.length,
-    alarm: hit && { t: hit.t, v: hit.v, med: round1(hit.med), score: round1(top), limit: round1(model.limit), without: rest.length ? Math.max(...rest) : null } };
+    alarm: hit && { t: hit.t, v: hit.v, med: round1(hit.med), score: round1(top), limit: round1(limit), without: rest.length ? Math.max(...rest) : null } };
 }
 
 export async function collect(now = Math.floor(Date.now() / 1000)) {
