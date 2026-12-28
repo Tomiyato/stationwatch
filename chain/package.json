@@ -1,0 +1,16 @@
+{
+  "name": "stationwatch-chain",
+  "private": true,
+  "type": "module",
+  "description": "Publishes StationWatch verdicts to the Solana Attestation Service",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@solana/attestation": "2.1.0",
+    "@solana/kit": "^8.7.0"
+  }
+}

@@ -3,6 +3,9 @@ node_modules/
 /data/
 /backtest/data/
 /web/data/status.json
+/web/data/chain.json
 __pycache__/
 *.tmp
 .env
+target/
+*.so

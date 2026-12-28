@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/serve.js",
     "collect": "node src/collect.js",
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
     "parity": "node scripts/parity.js"
   }
 }

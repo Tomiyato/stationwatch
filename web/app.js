@@ -2,6 +2,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
 function svg(tag, attrs = {}, ...kids) { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...kids); return e; }
 function h(tag, props = {}, ...kids) { const e = document.createElement(tag); const { data, ...rest } = props; Object.assign(e, rest); for (const [k, v] of Object.entries(data ?? {})) e.setAttribute(k, v); e.append(...kids); return e; }
+let chain = null;
 const css = (name) => `var(--${name})`;
 const clock = (t, timeZone) => new Date(t * 1000).toLocaleTimeString("en-GB", { timeZone, hour: "2-digit", minute: "2-digit" });
 const deg = (c, f) => `${(f ? (c * 9) / 5 + 32 : c).toFixed(1).replace(/\.0$/, "")} °${f ? "F" : "C"}`;
@@ -85,6 +86,12 @@ const current = (c) => (c.yesterday?.alarm && !c.today?.alarm ? c.yesterday : c.
 
 const percent = (p) => (p < 0.01 ? "less than 1%" : `about ${Math.round(p * 100)}%`);
 const expected = (m) => (m?.chance === undefined ? "" : ` An hour or more earlier, the market gave ${percent(m.chance)} to a high in that range or above.`);
+/** Links to the records on Solana, newest day first. Empty until the first record exists. */
+function onChain(c) {
+  const days = Object.entries(chain?.records[c.icao] ?? {}).sort((a, b) => (a[0] < b[0] ? 1 : -1)); if (!days.length) return [];
+  const links = days.flatMap(([day, address], i) => [i ? ", " : "", h("a", { href: `https://explorer.solana.com/address/${address}?cluster=${chain.network}` }, day)]);
+  return [h("p", {}, "Verdicts recorded on Solana’s test network: ", ...links, ".")];
+}
 function explain(c) {
   const d = current(c), f = c.fahrenheit;
   if (d.alarm) return `At ${clock(d.alarm.t, c.timezone)} ${c.station} read ${deg(d.alarm.v, f)} while its neighbours read about ${deg(d.alarm.med, f)}.${d.alarm.without === null ? "" : ` Without that reading the day’s high would be ${deg(d.alarm.without, f)}.`}${expected(d.alarm.market)}`;
@@ -108,7 +115,7 @@ function station(c) {
     const box = h("div", { className: "strip" }), rows = c.points.slice(-24).reverse();
     const body = h("tbody", {}, ...rows.map((p) => h("tr", {}, h("td", {}, clock(p[0], c.timezone)), h("td", {}, deg(p[1], f)), h("td", {}, p[2] === null ? "None" : deg(p[2], f)))));
     const head = h("thead", {}, h("tr", {}, ...["Local time", c.icao, "Neighbours"].map((x) => h("th", { scope: "col" }, x))));
-    detail.append(h("p", {}, explain(c)), box, h("p", {}, "Compared with " + c.neighbours.map((n) => `${n.name} (${n.km} km)`).join(", ") + "."),
+    detail.append(h("p", {}, explain(c)), box, h("p", {}, "Compared with " + c.neighbours.map((n) => `${n.name} (${n.km} km)`).join(", ") + "."), ...onChain(c),
       h("details", {}, h("summary", {}, "Show the last 24 readings"), h("div", { className: "scroll" }, h("table", {}, head, body))));
     strip(box, { points: c.points, timezone: c.timezone, fahrenheit: f, name: c.station, alarm: d.alarm, label: `${c.station}, recent readings. ${explain(c)} Use the arrow keys to read values.` });
   };
@@ -122,6 +129,7 @@ async function live() {
   try {
     const res = await fetch("data/status.json", { cache: "no-store" });
     if (!res.ok) throw new Error(res.status);
+    chain = await fetch("data/chain.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null), () => null);       // there may be no records yet
     const s = await res.json(), age = Math.round((Date.now() / 1000 - s.updated) / 60);
     $("#updated").textContent = age > 45 ? `Readings are ${age > 119 ? Math.round(age / 60) + " hours" : age + " minutes"} old. Verdicts below may be out of date.` : `Updated ${age < 1 ? "just now" : age === 1 ? "1 minute ago" : age + " minutes ago"}`;
     const checked = s.cities.filter((c) => c.last && current(c) && current(c).status !== "insufficient"), rest = s.cities.filter((c) => !checked.includes(c));

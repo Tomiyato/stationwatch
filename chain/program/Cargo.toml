@@ -1,0 +1,18 @@
+[package]
+name = "payout-hold"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Example market that asks StationWatch before it pays"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+pinocchio = "=0.12.0"
+pinocchio-system = "=0.7.1"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
