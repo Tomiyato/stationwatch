@@ -9,3 +9,5 @@ __pycache__/
 .env
 target/
 *.so
+/web/api/
+/web/alerts.xml

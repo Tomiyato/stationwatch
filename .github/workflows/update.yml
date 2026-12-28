@@ -66,6 +66,8 @@ jobs:
           if [ -z "$PUBLISHER_KEY" ]; then echo "No publisher key, skipped"; exit 0; fi
           env -u PUBLISHER_KEY npm ci --ignore-scripts --omit=dev --no-audit --no-fund
           node src/sync.js
+      - name: Write the API and the alert feed
+        run: node src/publish.js
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
