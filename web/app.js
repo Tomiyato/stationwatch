@@ -157,5 +157,21 @@ async function paris() {
   buttons.replaceChildren(...s.days.map((d) => { const b = h("button", { type: "button" }, `${Number(d.day.slice(8))} April`); b.dataset.day = d.day; b.addEventListener("click", () => pick(d)); return b; }));
   pick(s.days[1]);
 }
+/** The same decision the example program makes in chain/program/src/lib.rs. */
+const settle = (threshold, high, without) => ({ yes: high >= threshold, held: high >= threshold !== without >= threshold });
+async function chicago() {
+  const s = await (await fetch("data/chicago.json")).json(), ask = $("#threshold"), a = s.alarm;
+  const text = `At ${clock(a.t, s.timezone)} one report said ${deg(a.v, true)}. The neighbours read about ${deg(a.med, true)}, and O’Hare’s next reading was back in line. With that report the day’s high is ${s.high} °F. Without it, ${s.without} °F.`;
+  $("#payout-text").textContent = text;
+  strip($("#payout-chart"), { points: s.points, timezone: s.timezone, fahrenheit: true, name: s.station, alarm: a, label: text + " Use the arrow keys to read values." });
+  const show = () => {
+    const n = Number(ask.value), { yes, held } = settle(n, s.high, s.without);
+    $("#question").textContent = `Will Chicago reach ${n} °F?`; ask.setAttribute("aria-valuetext", `${n} °F`);
+    const out = $("#answer"); out.className = held ? "held" : "paid";
+    out.replaceChildren(icon(held ? "unusual" : "normal"), h("span", {}, h("strong", {}, held ? "Payout held" : `Paid at once: ${yes ? "yes" : "no"}`), ` ${held ? "The faulty report says yes, the rest of the day says no." : "The answer is the same with and without the faulty report."}`));
+  };
+  ask.addEventListener("input", show); show();
+}
+chicago().catch(() => $("#payout").remove());
 paris().catch(() => $(".case").remove());
 live(); setInterval(live, 60000);

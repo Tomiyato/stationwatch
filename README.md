@@ -111,7 +111,7 @@ No key is needed. Programs on Solana read the records described in [`chain/`](ch
 | `chain/` | Records verdicts on Solana; example market that holds disputed payouts |
 | `web/` | The page |
 | `backtest/` | The study behind the accuracy table |
-| `.github/workflows/update.yml` | Refreshes the page about every 15 minutes |
+| `.github/workflows/update.yml` | Refreshes the page about every 15 to 20 minutes; each run starts the next |
 
 Finished days are recorded on the [`data` branch](https://github.com/Tomiyato/stationwatch/tree/data): `verdicts.jsonl` has one line per station and day with a hash of the readings used, and `evidence/` has the readings themselves, from 3 hours before the day to the first reading after it.
 

@@ -32,6 +32,18 @@
     <p id="case-text" class="case-text"></p>
   </section>
 
+  <section id="payout" aria-labelledby="payout-title">
+    <h2 id="payout-title">Chicago O’Hare, 6 December 2026: which payouts should wait?</h2>
+    <p id="payout-text" class="case-text"></p>
+    <div id="payout-chart" class="strip"></div>
+    <div class="ask">
+      <label for="threshold" id="question"></label>
+      <input id="threshold" type="range" min="45" max="75" step="1" value="62">
+      <output id="answer" for="threshold"></output>
+    </div>
+    <p class="case-text">This follows the same steps as our example market program on Solana. It holds money only when the suspicious reading decides the answer.</p>
+  </section>
+
   <section aria-labelledby="live-title">
     <h2 id="live-title">Stations today</h2>
     <p id="summary" class="lead"></p>

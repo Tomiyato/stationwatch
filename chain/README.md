@@ -44,7 +44,11 @@ This reads the record from Solana and the readings from GitHub, compares the fin
 | Not enough neighbours | Holds the payout for the arbiter |
 | No verdict before the deadline | The arbiter may decide |
 
-On 6 December 2026 one faulty report from Chicago O'Hare said 68 °F on a day whose real high was about 51 °F. The test suite replays that day: the 62 °F market is held, while the 50 °F and 70 °F markets are paid.
+On 6 December 2026 one faulty report from Chicago O'Hare said 68 °F on a day whose real high was about 50 °F. The test suite replays that day: the 62 °F market is held, while the 50 °F and 70 °F markets are paid.
+
+To watch it happen on chain, run the replay. It needs a key with about 0.05 test SOL and uses a registry of its own, so the real one stays clean:
+
+    PAUSE=1500 node src/demo.js <key file>
 
 ## What you have to trust
 
