@@ -9,6 +9,8 @@ Needs the downloaded observations in `data/`: `y25_<ICAO>.csv` for 2025, `c_<ICA
 - `train.js`: learn from 2025 and write `src/models.json`.
 - `final.js`: the 2026 test behind the accuracy table.
 
+The forecast experiment and the study of alerts during running days are in commit `3311321` (`explore3.js`, `midday.js`, `fetch_forecast.py`).
+
 ## First rule (Python)
 
 Python 3.12, standard library only (Windows also needs `pip install tzdata`). Run them from this folder.

@@ -38,7 +38,7 @@ show("2026, Miami and Denver only (never used while choosing the rule)", (c) => 
 console.log("\nalerts per station, old / new:", data.map((s) => `${s.city} ${report.old[s.city].alerts.length}/${report.new[s.city].alerts.length} (+2: ${((100 * report.new[s.city].hits.spike2[0]) / report.new[s.city].hits.spike2[1]).toFixed(0)}%)`).join(", "));
 console.log("Paris CDG alerts, new rule:", report.new["Paris CDG"].alerts.join(", "));
 const sum = (k) => data.reduce((a, s) => { const [h, n] = report.new[s.city].hits[k]; return [a[0] + h, a[1] + n]; }, [0, 0]);
-console.log("station-days:", data.reduce((a, s) => a + s.T.days.length, 0), "| exact +4 spike:", sum("spike4").join(" of "));
+console.log("station-days:", data.reduce((a, s) => a + s.T.days.length, 0), "| not caught:", TESTS.map(([a, b]) => { const [h, n] = sum(a + b); return `${a}+${b} ${n - h} of ${n}`; }).join(", "));
 
 // What a visitor sees while the day is still running.
 let shown = 0, days = 0; const LIVE = [["spike", 2], ["spike", 3], ["slow", 2], ["slow", 3]], caught = LIVE.map(() => [0, 0]), delay = [];

@@ -37,25 +37,25 @@
     <ul id="stations" class="stations"></ul>
     <details id="unchecked" hidden>
       <summary></summary>
-      <p>A station needs at least four neighbours within 80 km that report at about the same time. These do not have them yet, so StationWatch gives no verdict.</p>
+      <p>A station needs at least four neighbours within 80 km that report at about the same time. It also needs a year of past readings to learn from. These stations lack one or the other, so StationWatch gives no verdict.</p>
       <ul></ul>
     </details>
   </section>
 
   <section aria-labelledby="accuracy-title" class="accuracy">
     <h2 id="accuracy-title">How often it is right</h2>
-    <p>The rule learned from 2025 how each station usually moves with its neighbours. We then altered readings on ordinary days of 2026 at 16 stations and counted how many changes it caught:</p>
+    <p>The rule learned from 2025 how each station usually moves with its neighbours, and how its daily high compares with theirs. We then altered readings on ordinary days of 2026 at 16 stations and counted how many changes it caught:</p>
     <div class="scroll"><table>
       <thead><tr><th scope="col">Change to the day’s high</th><th scope="col">One reading</th><th scope="col">Held for an hour</th><th scope="col">Slow warming over 3 hours</th></tr></thead>
       <tbody>
-        <tr><th scope="row">4 °C higher</th><td>Over 99%</td><td>99%</td><td>96%</td></tr>
-        <tr><th scope="row">3 °C higher</th><td>97%</td><td>95%</td><td>85%</td></tr>
-        <tr><th scope="row">2 °C higher</th><td>80%</td><td>80%</td><td>64%</td></tr>
-        <tr><th scope="row">1 °C higher</th><td>57%</td><td>57%</td><td>39%</td></tr>
+        <tr><th scope="row">4 °C higher</th><td>Over 99%</td><td>Over 99%</td><td>Over 99%</td></tr>
+        <tr><th scope="row">3 °C higher</th><td>Over 99%</td><td>99%</td><td>97%</td></tr>
+        <tr><th scope="row">2 °C higher</th><td>89%</td><td>90%</td><td>79%</td></tr>
+        <tr><th scope="row">1 °C higher</th><td>58%</td><td>61%</td><td>43%</td></tr>
       </tbody>
     </table></div>
-    <p>On ordinary days it raises about 4 alerts per station per year (median), and at most 9.</p>
-    <p>It is weaker at some stations. In Miami and Denver, which played no part in choosing the rule, it caught 68% of single readings raised by 2 °C.</p>
+    <p>On ordinary days it gives about 4 false final verdicts per station per year (median), and at most 9. Counting alerts that appear during the day and are later withdrawn, expect about 6 days a year with an alert.</p>
+    <p>A change of 1 °C is often as small as normal differences between stations, so it is missed about four times in ten or more.</p>
     <p>We know of only two real cases, both in Paris. The rule flags both, but we knew about them when we wrote it.</p>
   </section>
 </main>
