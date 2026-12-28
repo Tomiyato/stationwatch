@@ -1,17 +1,14 @@
-// Rule "neighbours-2": learned and calibrated on 2025 only, then tested on 2026.
-// Chosen on 2025 (explore.js, explore2.js) and committed before this file was first run on 2026.
+// Learned and calibrated on 2025 only, then tested on 2026.
+// neighbours-2 was chosen on 2025 (explore.js, explore2.js) and committed before its single run on 2026.
+// neighbours-3 adds the 2-degree safeguard, also chosen on 2025 (shared.js), but after the 2026 result of neighbours-2 was known.
 import { AROUND, CITIES, attack, deciders, load, rng, stats, zoneOf } from "./lab.js";
-import { fit, surprise } from "./model.js";
+import { fit } from "./model.js";
+import { dayScore } from "../src/rule.js";
 import { median } from "../src/detector.js";
 const BUDGET = 4, half = (d) => Math.floor(Date.parse(d.day) / 12096e5) % 2;
 const jobs = [...CITIES, "Miami", "Denver"].map((c) => [c, AROUND[c].icao, zoneOf(c), [`y25_${AROUND[c].icao}.csv`], [`c_${AROUND[c].icao}.csv`]]);
 jobs.push(["Paris CDG", "LFPG", "Europe/Paris", ["2025a.csv", "2025b.csv"], ["2026.csv"]], ["Paris Le Bourget", "LFPB", "Europe/Paris", ["2025a.csv", "2025b.csv"], ["2026.csv"]]);
 const UNSEEN = ["Miami", "Denver"];     // not used while choosing the rule
-export function dayScore(S, M, d) {
-  const all = deciders(S, S.V, d); let top = -99, at = null;
-  for (const i of all) { const z = surprise(S, M, S.V, d, i, all); if (!z || z.wide === null) continue; const s = (z.close ?? z.gap ?? z.wide) + z.wide; if (s > top) { top = s; at = i; } }
-  return { top, at };
-}
 const data = [];
 for (const [city, icao, zone, before, after] of jobs) {
   const S = load(before, icao, zone), cross = [0, 1].map((h) => fit(S, S.days.filter((d) => half(d) !== h))), M = fit(S, S.days);

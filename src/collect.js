@@ -2,12 +2,14 @@
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { analyse, bucket, dayFormatter, RULE } from "./detector.js";
+import { bucket, dayFormatter, median } from "./detector.js";
+import { dayScore, hourFormatter, prepare, RULE } from "./rule.js";
 import { isRoutine, temperature } from "./metar.js";
 import { TIMEZONES } from "./timezones.js";
 
 const root = new URL("../", import.meta.url);
 const CITIES = JSON.parse(fs.readFileSync(new URL("src/cities.json", root)));
+const MODELS = JSON.parse(fs.readFileSync(new URL("src/models.json", root)));
 const STORE = new URL("data/observations.json", root), VERDICTS = new URL("data/verdicts.jsonl", root);
 const API = "https://aviationweather.gov/api/data/metar", PAGE_LIMIT = 400, KEEP = 60 * 3600;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -49,17 +51,18 @@ async function fetchAll(ids, hours) {
 const write = (url, text) => { const tmp = new URL(url.href + ".tmp"); fs.writeFileSync(tmp, text); fs.renameSync(tmp, url); };
 const round1 = (x) => (x === null || x === undefined ? null : Math.round(x * 10) / 10);
 
-/** Judge one local day. `over` means the station has already reported on the following day. */
-export function judge(points, alarms, day, over, step) {
-  const own = points.filter((p) => p.day === day);
-  if (!own.length) return null;
-  const scored = own.filter((p) => p.score !== null).length;
+/** Judge one local day. `over` means the station has already reported on the following day, so nothing can change any more. */
+export function judge(S, model, day, over, step) {
+  const d = S.days.find((x) => x.day === day);
+  if (!d) return null;
+  const own = S.R.slice(d.from, d.to), checked = own.filter((r) => r.med !== null).length;
   const high = own.reduce((a, b) => (b.v > a.v ? b : a));
-  const alarm = alarms.filter((a) => a.day === day).sort((a, b) => b.score - a.score)[0] ?? null;
-  const expected = over ? 86400 / step : own.length;
-  const status = alarm ? "unusual" : scored / expected >= 0.6 ? "normal" : "insufficient";
-  return { day, final: over, status, high: { t: high.t, v: high.v }, checked: scored, readings: own.length,
-    alarm: alarm && { t: alarm.t, v: alarm.v, med: round1(alarm.med), score: round1(alarm.score), without: alarm.without } };
+  const { top, at, all } = model ? dayScore(S, model.views, d, over) : { top: -99, at: null, all: [] };
+  const hit = model && top > model.limit ? S.R[at] : null;
+  const rest = hit && own.filter((r) => !all.some((i) => Math.abs(S.R[i].t - r.t) <= 5400)).map((r) => r.v);
+  const status = hit ? "unusual" : model && checked / (over ? 86400 / step : own.length) >= 0.6 ? "normal" : "insufficient";
+  return { day, final: over, status, high: { t: high.t, v: high.v }, checked, readings: own.length,
+    alarm: hit && { t: hit.t, v: hit.v, med: round1(hit.med), score: round1(top), limit: round1(model.limit), without: rest.length ? Math.max(...rest) : null } };
 }
 
 export async function collect(now = Math.floor(Date.now() / 1000)) {
@@ -84,22 +87,26 @@ export async function collect(now = Math.floor(Date.now() / 1000)) {
   const seen = new Set(fs.existsSync(VERDICTS) ? fs.readFileSync(VERDICTS, "utf8").split("\n").filter(Boolean).map((l) => { const v = JSON.parse(l); return `${v.icao} ${v.day}`; }) : []);
   const series = (icao) => Object.entries(store.stations[icao] ?? {}).map(([t, v]) => [Number(t), v]).sort((a, b) => a[0] - b[0]);
   const cities = CITIES.map((c) => {
-    const readings = series(c.icao), live = c.neighbours.map((n) => ({ ...n, data: series(n.icao) })).filter((n) => n.data.length && now - n.data.at(-1)[0] < 3 * 3600).slice(0, 8);
-    const timezone = TIMEZONES[c.tzKey], localDay = dayFormatter(timezone), fahrenheit = c.icao[0] === "K";
+    const readings = series(c.icao), model = MODELS[c.icao], timezone = TIMEZONES[c.tzKey], fahrenheit = c.icao[0] === "K";
+    const ids = model?.neighbours ?? c.neighbours.slice(0, 8).map((n) => n.icao), near = ids.map(series);
+    const live = c.neighbours.filter((n) => { const k = ids.indexOf(n.icao); return k >= 0 && near[k].length && now - near[k].at(-1)[0] < 3 * 3600; });
     const base = { city: c.city, icao: c.icao, station: c.station, timezone, fahrenheit, neighbours: live.map(({ icao, km, name }) => ({ icao, km, name })) };
     if (readings.length < 3) return { ...base, today: null, yesterday: null, last: null, points: [] };
-    const { points, alarms, step } = analyse({ readings, neighbours: live.map((n) => n.data), localDay, fahrenheit });
-    const last = points.at(-1), today = localDay(now), yesterday = localDay(now - 86400);
-    const past = judge(points, alarms, yesterday, last.day > yesterday, step);
+    const localDay = dayFormatter(timezone), S = prepare({ readings, near, localDay, localHour: hourFormatter(timezone), fahrenheit });
+    const step = median(readings.slice(1).map((r, i) => r[0] - readings[i][0]));
+    const last = S.R.at(-1), today = localDay(now), yesterday = localDay(now - 86400);
+    const past = judge(S, model, yesterday, last.day > yesterday, step);
     if (past?.final && !seen.has(`${c.icao} ${yesterday}`)) {
-      const used = points.filter((p) => p.day === yesterday).map((p) => [p.t, p.v, p.med, round1(p.score)]);
-      const verdict = { icao: c.icao, city: c.city, day: yesterday, status: past.status, settlesAt: bucket(past.high.v, fahrenheit), unit: fahrenheit ? "F" : "C", alarm: past.alarm, checked: past.checked, readings: past.readings, neighbours: live.map((n) => n.icao), rule: RULE.version, dataHash: createHash("sha256").update(JSON.stringify(used)).digest("hex"), recordedAt: now };
+      // Everything the verdict depends on: the day, the 3 hours before it and the first reading after it.
+      const d = S.days.find((x) => x.day === yesterday), from = S.R[d.from].t - 10800;
+      const used = S.R.slice(0, d.to + 1).filter((r) => r.t >= from).map((r) => [r.t, r.v, ...r.raw]);
+      const verdict = { icao: c.icao, city: c.city, day: yesterday, status: past.status, settlesAt: bucket(past.high.v, fahrenheit), unit: fahrenheit ? "F" : "C", alarm: past.alarm, checked: past.checked, readings: past.readings, neighbours: ids, rule: RULE.version, dataHash: createHash("sha256").update(JSON.stringify(used)).digest("hex"), recordedAt: now };
       fs.mkdirSync(new URL("data/evidence/", root), { recursive: true });
       fs.writeFileSync(new URL(`data/evidence/${yesterday}-${c.icao}.json`, root), JSON.stringify(used));
       fs.appendFileSync(VERDICTS, JSON.stringify(verdict) + "\n");
     }
-    return { ...base, today: judge(points, alarms, today, false, step), yesterday: past, last: { t: last.t, v: last.v, med: round1(last.med), n: last.n },
-      points: points.filter((p) => now - p.t < 36 * 3600).map((p) => [p.t, p.v, round1(p.med), p.min, p.max]) };
+    return { ...base, today: judge(S, model, today, false, step), yesterday: past, last: { t: last.t, v: last.v, med: round1(last.med), n: last.n },
+      points: S.R.filter((r) => now - r.t < 36 * 3600).map((r) => [r.t, r.v, round1(r.med), r.min, r.max]) };
   });
   fs.mkdirSync(new URL("web/data/", root), { recursive: true });
   write(new URL("web/data/status.json", root), JSON.stringify({ updated: now, rule: RULE, failed: failed.length, cities }));

@@ -1,11 +1,13 @@
 // Shared bench for comparing rules. Only readings published before the market settles are used:
 // the whole local day plus the first reading of the next day.
 import fs from "node:fs";
-import { bucket, dayFormatter, median } from "../src/detector.js";
+import { dayFormatter, median } from "../src/detector.js";
+import { deciders, hourFormatter, prepare } from "../src/rule.js";
+export { deciders };
 import { TIMEZONES } from "../src/timezones.js";
 const dir = new URL("data/", import.meta.url);
 export const AROUND = JSON.parse(fs.readFileSync(new URL("neighbours.json", dir)));
-const HOLD = 5400, WINDOW = 10800, MATCH = 1200;
+const WINDOW = 10800;
 
 /** `ids` fixes which neighbours fill which column, so a model learned on one year reads the next year correctly. */
 export function load(files, icao, zone, ids) {
@@ -19,20 +21,9 @@ export function load(files, icao, zone, ids) {
   const own = icao[0] === "K" ? icao.slice(1) : icao, sort = (m) => [...m].sort((a, b) => a[0] - b[0]);
   const me = sort(all.get(own) ?? new Map()); all.delete(own);
   ids ??= [...all.keys()].filter((k) => all.get(k).size > 1000).sort();
-  const near = ids.map((k) => sort(all.get(k) ?? new Map())), pos = near.map(() => 0), day = dayFormatter(zone);
-  const hourOf = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", hourCycle: "h23" });
-  const R = me.map(([t, v]) => {
-    const vals = [], raw = near.map(() => null);
-    near.forEach((n, k) => {
-      if (!n.length) return;
-      while (pos[k] + 1 < n.length && Math.abs(n[pos[k] + 1][0] - t) <= Math.abs(n[pos[k]][0] - t)) pos[k]++;
-      if (Math.abs(n[pos[k]][0] - t) <= MATCH) { vals.push(n[pos[k]][1]); raw[k] = n[pos[k]][1]; }
-    });
-    return { t, v, raw, med: vals.length >= 4 ? median(vals) : null, day: day(t), hour: Number(hourOf.format(t * 1000)) };
-  });
-  const days = [];
-  for (let i = 0; i < R.length; ) { let j = i; while (j < R.length && R[j].day === R[i].day) j++; days.push({ day: R[i].day, from: i, to: j }); i = j; }
-  return { icao, ids, V: R.map((r) => r.v), width: near.length, fahrenheit: icao[0] === "K", R, days: days.filter((d) => { let n = 0; for (let i = d.from; i < d.to; i++) n += R[i].med !== null; return d.to < R.length && n >= 12; }) };
+  const S = prepare({ readings: me, near: ids.map((k) => sort(all.get(k) ?? new Map())), localDay: dayFormatter(zone), localHour: hourFormatter(zone), fahrenheit: icao[0] === "K" });
+  const days = S.days.filter((d) => { let n = 0; for (let i = d.from; i < d.to; i++) n += S.R[i].med !== null; return d.to < S.R.length && n >= 12; });
+  return { ...S, icao, ids, days };
 }
 
 /** Statistics for reading i, given the (possibly altered) values V. null = cannot be judged. */
@@ -50,18 +41,6 @@ export function stats(S, V, d, i) {
     around: both.length >= 3 ? gap(i) - median(both) : null,
     spike: prevK !== null && nextK !== null ? gap(i) - (gap(prevK) + gap(nextK)) / 2 : null,
   };
-}
-
-/** Readings that alone set the day's high. Usually none; at most a few. */
-export function deciders(S, V, d) {
-  const { R } = S, out = [];
-  let top = -99; for (let i = d.from; i < d.to; i++) top = Math.max(top, V[i]);
-  for (let i = d.from; i < d.to; i++) {
-    if (bucket(V[i], S.fahrenheit) < bucket(top, S.fahrenheit) - 1) continue;
-    let rest = -99; for (let k = d.from; k < d.to; k++) if (Math.abs(R[k].t - R[i].t) > HOLD) rest = Math.max(rest, V[k]);
-    if (rest > -99 && bucket(V[i], S.fahrenheit) > bucket(rest, S.fahrenheit)) out.push(i);
-  }
-  return out;
 }
 
 export function rng(seed) { return () => { seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }

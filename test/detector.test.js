@@ -4,9 +4,15 @@ import fs from "node:fs";
 import { analyse, bucket, dayFormatter } from "../src/detector.js";
 import { isRoutine, temperature } from "../src/metar.js";
 import { judge } from "../src/collect.js";
+import { hourFormatter, prepare } from "../src/rule.js";
 
 const paris = JSON.parse(fs.readFileSync(new URL("fixtures/paris-april-2026.json", import.meta.url)));
 const day = dayFormatter("Europe/Paris");
+const MODELS = JSON.parse(fs.readFileSync(new URL("../src/models.json", import.meta.url)));
+const verdict = (data, date, icao = "LFPG", settled = true) => {
+  const S = prepare({ readings: data[icao], near: MODELS[icao].neighbours.map((k) => data[k] ?? []), localDay: day, localHour: hourFormatter("Europe/Paris"), fahrenheit: false });
+  return judge(S, MODELS[icao], date, settled, 1800);
+};
 const run = (data, station = "LFPG") => analyse({ readings: data[station], neighbours: Object.keys(data).filter((k) => k !== station).map((k) => data[k]), localDay: day });
 
 test("flags both reported Paris days and no other day around them", () => {
@@ -28,17 +34,44 @@ test("a heatwave that every station feels is not unusual", () => {
   assert.ok(!run(hot).alarms.some((a) => a.day === "2026-04-10"));
 });
 
-test("never raises an alarm with fewer than four neighbours", () => {
-  const few = Object.fromEntries(["LFPG", "LFPB", "LFPO", "LFPV"].map((k) => [k, paris[k]]));
-  const r = run(few);
-  assert.equal(r.alarms.length, 0);
-  assert.equal(judge(r.points, r.alarms, "2026-04-15", true, r.step).status, "insufficient");
+test("new rule: both reported Paris days are unusual, with the numbers behind them", () => {
+  const a = verdict(paris, "2026-04-06"), b = verdict(paris, "2026-04-15");
+  assert.deepEqual([a.status, b.status], ["unusual", "unusual"]);
+  assert.deepEqual([b.final, b.high.v, b.alarm.v, b.alarm.med, b.alarm.without], [true, 22, 22, 16, 18]);
 });
 
-test("a silent sensor is reported as not enough data, not as normal", () => {
+test("new rule: Le Bourget is normal on both days", () => {
+  assert.deepEqual(["2026-04-06", "2026-04-15"].map((d) => verdict(paris, d, "LFPB").status), ["normal", "normal"]);
+});
+
+test("new rule: warmth held for an hour is caught too", () => {
+  const held = structuredClone(paris), t0 = Date.UTC(2026, 3, 10, 18) / 1000, high = Math.max(...held.LFPG.filter(([t]) => day(t) === "2026-04-10").map((r) => r[1]));
+  assert.equal(verdict(paris, "2026-04-10").status, "normal");
+  for (const r of held.LFPG) if (r[0] >= t0 && r[0] <= t0 + 3600) r[1] = high + 3;
+  assert.equal(verdict(held, "2026-04-10").status, "unusual");
+});
+
+test("new rule: a heatwave that every station feels is normal", () => {
+  const hot = structuredClone(paris), t0 = Date.UTC(2026, 3, 10, 14) / 1000;
+  for (const s of Object.values(hot)) for (const r of s) if (r[0] >= t0 && r[0] < t0 + 7200) r[1] += 8;
+  assert.equal(verdict(hot, "2026-04-10").status, "normal");
+});
+
+test("no verdict with fewer than four neighbours", () => {
+  const few = Object.fromEntries(["LFPG", "LFPB", "LFPO", "LFPV"].map((k) => [k, paris[k]]));
+  assert.equal(verdict(few, "2026-04-15").status, "insufficient");
+});
+
+test("a sensor that falls silent is reported as not enough data", () => {
   const gap = { ...paris, LFPG: paris.LFPG.filter(([t]) => day(t) !== "2026-04-10" || new Date(t * 1000).getUTCHours() < 8) };
-  const r = run(gap);
-  assert.equal(judge(r.points, r.alarms, "2026-04-10", true, r.step).status, "insufficient");
+  assert.equal(verdict(gap, "2026-04-10").status, "insufficient");
+});
+
+test("the newest reading waits for the next one before raising an alert", () => {
+  const cut = Object.fromEntries(Object.entries(paris).map(([k, v]) => [k, v.filter(([t]) => t <= Date.UTC(2026, 3, 15, 19, 30) / 1000)]));
+  assert.equal(verdict(cut, "2026-04-15", "LFPG", false).status, "normal");
+  const later = Object.fromEntries(Object.entries(paris).map(([k, v]) => [k, v.filter(([t]) => t <= Date.UTC(2026, 3, 15, 20) / 1000)]));
+  assert.equal(verdict(later, "2026-04-15", "LFPG", false).status, "unusual");
 });
 
 test("market rounding: halves go up, also below zero, and in Fahrenheit", () => {
@@ -56,11 +89,4 @@ test("reads tenths from the T group and falls back to the body", () => {
 test("special reports do not count", () => {
   assert.equal(isRoutine({ metarType: "SPECI", rawOb: "SPECI KLGA 280205Z" }), false);
   assert.equal(isRoutine({ metarType: "METAR", rawOb: "METAR KLGA 280151Z" }), true);
-});
-
-test("the finished day gets an unusual verdict with the numbers behind it", () => {
-  const r = run(paris), v = judge(r.points, r.alarms, "2026-04-15", true, r.step);
-  assert.equal(v.status, "unusual");
-  assert.deepEqual([v.final, v.high.v, v.alarm.v, v.alarm.without], [true, 22, 22, 18]);
-  assert.equal(judge(r.points, r.alarms, "2026-04-14", true, r.step).status, "normal");
 });
