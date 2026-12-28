@@ -1,0 +1,8 @@
+node_modules/
+# Verdicts live on the "data" branch; the rest is rebuilt on every run.
+/data/
+/backtest/data/
+/web/data/status.json
+__pycache__/
+*.tmp
+.env

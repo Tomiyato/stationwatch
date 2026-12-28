@@ -1,0 +1,13 @@
+{
+  "name": "stationwatch",
+  "version": "0.1.0",
+  "description": "Checks whether the thermometer that settles a weather market can be trusted",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/serve.js",
+    "collect": "node src/collect.js",
+    "test": "node --test",
+    "parity": "node scripts/parity.js"
+  }
+}

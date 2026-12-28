@@ -1,0 +1,1792 @@
+[
+ {
+  "city": "Karachi",
+  "tzKey": "Karachi",
+  "icao": "OPKC",
+  "station": "Karachi/Jinnah International",
+  "neighbours": []
+ },
+ {
+  "city": "London",
+  "tzKey": "London",
+  "icao": "EGLC",
+  "station": "London City Airport",
+  "neighbours": [
+   {
+    "icao": "EGRB",
+    "km": 12,
+    "name": "London Weather"
+   },
+   {
+    "icao": "EGKB",
+    "km": 20,
+    "name": "London/Biggin Hill Airport"
+   },
+   {
+    "icao": "EGWU",
+    "km": 33,
+    "name": "Northolt"
+   },
+   {
+    "icao": "EGLL",
+    "km": 36,
+    "name": "London/Heathrow International"
+   },
+   {
+    "icao": "EGKK",
+    "km": 43,
+    "name": "London/Gatwick Airport"
+   },
+   {
+    "icao": "EGSS",
+    "km": 43,
+    "name": "London/Stansted Airport"
+   },
+   {
+    "icao": "EGMC",
+    "km": 45,
+    "name": "Southend Airport"
+   },
+   {
+    "icao": "EGGW",
+    "km": 50,
+    "name": "Luton Airport"
+   },
+   {
+    "icao": "EGLF",
+    "km": 63,
+    "name": "Farnborough Airport"
+   },
+   {
+    "icao": "EGUF",
+    "km": 63,
+    "name": "Farnborough "
+   },
+   {
+    "icao": "EGVO",
+    "km": 75,
+    "name": "Odiham"
+   },
+   {
+    "icao": "EGKA",
+    "km": 78,
+    "name": "Shoreham Airport"
+   },
+   {
+    "icao": "EGSC",
+    "km": 78,
+    "name": "Cambridge Airport"
+   },
+   {
+    "icao": "EGTC",
+    "km": 78,
+    "name": "Cranfield Airport"
+   }
+  ]
+ },
+ {
+  "city": "Paris",
+  "tzKey": "Paris",
+  "icao": "LFPB",
+  "station": "Paris/Le Bourget Airport",
+  "neighbours": [
+   {
+    "icao": "LFPG",
+    "km": 9,
+    "name": "Paris/De Gaulle Airport"
+   },
+   {
+    "icao": "LFPW",
+    "km": 17,
+    "name": "Paris Met Cente"
+   },
+   {
+    "icao": "LFPV",
+    "km": 27,
+    "name": "Villacoublay"
+   },
+   {
+    "icao": "LFPO",
+    "km": 28,
+    "name": "Paris/Orly Field"
+   },
+   {
+    "icao": "LFPC",
+    "km": 32,
+    "name": "Creil"
+   },
+   {
+    "icao": "LFPT",
+    "km": 32,
+    "name": "Pontoise-Cormeilles"
+   },
+   {
+    "icao": "LFPN",
+    "km": 33,
+    "name": "Toussus le Noble Airport"
+   },
+   {
+    "icao": "LFPY",
+    "km": 41,
+    "name": "Bretigny Sur Or"
+   },
+   {
+    "icao": "LFPM",
+    "km": 44,
+    "name": "Melun/Villaroche Airport"
+   },
+   {
+    "icao": "LFOB",
+    "km": 59,
+    "name": "Beauvais/Tille Airport"
+   }
+  ]
+ },
+ {
+  "city": "Seoul",
+  "tzKey": "Seoul (Incheon)",
+  "icao": "RKSI",
+  "station": "Seoul/Incheon International",
+  "neighbours": [
+   {
+    "icao": "RKSS",
+    "km": 32,
+    "name": "Seoul/Gimpo International"
+   },
+   {
+    "icao": "RKSV",
+    "km": 35,
+    "name": "Pyoripsan"
+   },
+   {
+    "icao": "RKSC",
+    "km": 43,
+    "name": "Sv Ri San"
+   },
+   {
+    "icao": "RKSF",
+    "km": 46,
+    "name": "Seoul "
+   },
+   {
+    "icao": "RKSH",
+    "km": 47,
+    "name": "Command Post Ta"
+   },
+   {
+    "icao": "RKSL",
+    "km": 47,
+    "name": "Seoul"
+   },
+   {
+    "icao": "RKSY",
+    "km": 47,
+    "name": "Yongsan/H-208"
+   },
+   {
+    "icao": "RKSN",
+    "km": 55,
+    "name": "Koon-Ni Range"
+   },
+   {
+    "icao": "RKSW",
+    "km": 55,
+    "name": "Suwon "
+   },
+   {
+    "icao": "RKSM",
+    "km": 59,
+    "name": "Seoul"
+   },
+   {
+    "icao": "RKTB",
+    "km": 59,
+    "name": "Paekado"
+   },
+   {
+    "icao": "RKTM",
+    "km": 59,
+    "name": "Mangilsan "
+   },
+   {
+    "icao": "RKSX",
+    "km": 63,
+    "name": "Camp Stanley"
+   },
+   {
+    "icao": "RKSO",
+    "km": 66,
+    "name": "Osan Airport"
+   }
+  ]
+ },
+ {
+  "city": "Ankara",
+  "tzKey": "Ankara",
+  "icao": "LTAC",
+  "station": "Ankara/Esenboğa International",
+  "neighbours": [
+   {
+    "icao": "LTAB",
+    "km": 31,
+    "name": "Ankara/Guvercin Lik"
+   },
+   {
+    "icao": "LTAD",
+    "km": 33,
+    "name": "Ankara/Etimesgut Airport"
+   },
+   {
+    "icao": "LTAE",
+    "km": 37,
+    "name": "Murted )"
+   }
+  ]
+ },
+ {
+  "city": "Wellington",
+  "tzKey": "Wellington",
+  "icao": "NZWN",
+  "station": "Wellington International",
+  "neighbours": [
+   {
+    "icao": "NZPP",
+    "km": 50,
+    "name": "Paraparaumu Airport"
+   }
+  ]
+ },
+ {
+  "city": "Lucknow",
+  "tzKey": "Lucknow",
+  "icao": "VILK",
+  "station": "Lucknow/Singh Airport",
+  "neighbours": [
+   {
+    "icao": "VICX",
+    "km": 62,
+    "name": "Kanpur/Chakeri Airport"
+   },
+   {
+    "icao": "VERB",
+    "km": 75,
+    "name": "Fursatganj Airport"
+   }
+  ]
+ },
+ {
+  "city": "Munich",
+  "tzKey": "Munich",
+  "icao": "EDDM",
+  "station": "Munich International",
+  "neighbours": [
+   {
+    "icao": "ETSE",
+    "km": 10,
+    "name": "Erding "
+   },
+   {
+    "icao": "ETSI",
+    "km": 46,
+    "name": "Ingolstadt-Manching Airport"
+   },
+   {
+    "icao": "EDMO",
+    "km": 49,
+    "name": "Oberpfaffenhofe Airport"
+   },
+   {
+    "icao": "ETSN",
+    "km": 60,
+    "name": "Nueburg/Donau Airport"
+   },
+   {
+    "icao": "EDMA",
+    "km": 66,
+    "name": "Augsberg Airport"
+   },
+   {
+    "icao": "ETSL",
+    "km": 73,
+    "name": "Lechfeld "
+   },
+   {
+    "icao": "ETSA",
+    "km": 74,
+    "name": "Landsberg Airport"
+   }
+  ]
+ },
+ {
+  "city": "Tel Aviv",
+  "tzKey": "Tel Aviv",
+  "icao": "LLBG",
+  "station": "Tel Aviv/Ben Gurion Airport",
+  "neighbours": []
+ },
+ {
+  "city": "Tokyo",
+  "tzKey": "Tokyo",
+  "icao": "RJTT",
+  "station": "Tokyo/Haneda International",
+  "neighbours": [
+   {
+    "icao": "RJTI",
+    "km": 11,
+    "name": "Tokyo Heliport"
+   },
+   {
+    "icao": "RJAI",
+    "km": 16,
+    "name": "Ichigaya/Ministry of Defense"
+   },
+   {
+    "icao": "RJTD",
+    "km": 16,
+    "name": "Tokyo"
+   },
+   {
+    "icao": "RJTK",
+    "km": 21,
+    "name": "Kisarazu )"
+   },
+   {
+    "icao": "RJTF",
+    "km": 26,
+    "name": "Chofu Airport"
+   },
+   {
+    "icao": "RJTX",
+    "km": 30,
+    "name": "Yokosuka "
+   },
+   {
+    "icao": "RJTA",
+    "km": 32,
+    "name": "Atsugi "
+   },
+   {
+    "icao": "RJTL",
+    "km": 34,
+    "name": "Shimofusa "
+   },
+   {
+    "icao": "RJTR",
+    "km": 35,
+    "name": "Kastner/Zama Field"
+   },
+   {
+    "icao": "RJTC",
+    "km": 38,
+    "name": "Tachikawa"
+   },
+   {
+    "icao": "RJTY",
+    "km": 45,
+    "name": "Yokota"
+   },
+   {
+    "icao": "RJTJ",
+    "km": 46,
+    "name": "Iruma "
+   },
+   {
+    "icao": "RJAA",
+    "km": 60,
+    "name": "Narita International"
+   },
+   {
+    "icao": "RJTE",
+    "km": 63,
+    "name": "Tateyama "
+   }
+  ]
+ },
+ {
+  "city": "Shanghai",
+  "tzKey": "Shanghai",
+  "icao": "ZSPD",
+  "station": "Shanghai/Pudong International",
+  "neighbours": [
+   {
+    "icao": "ZSSS",
+    "km": 45,
+    "name": "Shanghai/Hongqiao International"
+   }
+  ]
+ },
+ {
+  "city": "Singapore",
+  "tzKey": "Singapore",
+  "icao": "WSSS",
+  "station": "Singapore/Changi International",
+  "neighbours": [
+   {
+    "icao": "WSAP",
+    "km": 8,
+    "name": "Singapore/Pays"
+   },
+   {
+    "icao": "WSSL",
+    "km": 14,
+    "name": "Singapore/Seletar Airport"
+   },
+   {
+    "icao": "WIDD",
+    "km": 31,
+    "name": "Batam/Hang Nadim"
+   },
+   {
+    "icao": "WMKJ",
+    "km": 46,
+    "name": "Johore Bharu/Senai Airport"
+   },
+   {
+    "icao": "WIDN",
+    "km": 79,
+    "name": "Tanjung Pinang Airport"
+   }
+  ]
+ },
+ {
+  "city": "Milan",
+  "tzKey": "Milan",
+  "icao": "LIMC",
+  "station": "Milan/Malpensa Airport",
+  "neighbours": [
+   {
+    "icao": "LIMN",
+    "km": 12,
+    "name": "Cameri"
+   },
+   {
+    "icao": "LSZA",
+    "km": 44,
+    "name": "Lugano Airport"
+   },
+   {
+    "icao": "LIML",
+    "km": 46,
+    "name": "Milan/Linate Airport"
+   },
+   {
+    "icao": "LSZL",
+    "km": 60,
+    "name": "Locarno Airport"
+   },
+   {
+    "icao": "LIME",
+    "km": 76,
+    "name": "Milan/Bergamo"
+   }
+  ]
+ },
+ {
+  "city": "Madrid",
+  "tzKey": "Madrid",
+  "icao": "LEMD",
+  "station": "Madrid/Barajas Airport",
+  "neighbours": [
+   {
+    "icao": "LETO",
+    "km": 9,
+    "name": "Torrejon "
+   },
+   {
+    "icao": "LEVS",
+    "km": 22,
+    "name": "Madrid/Vientos Airport"
+   },
+   {
+    "icao": "LEGT",
+    "km": 23,
+    "name": "Madrid/Getafe Airport"
+   }
+  ]
+ },
+ {
+  "city": "Warsaw",
+  "tzKey": "Warsaw",
+  "icao": "EPWA",
+  "station": "Warsaw/Chopin Airport",
+  "neighbours": [
+   {
+    "icao": "EPMO",
+    "km": 39,
+    "name": "Modlin Airport"
+   }
+  ]
+ },
+ {
+  "city": "Taipei",
+  "tzKey": "Taipei",
+  "icao": "RCSS",
+  "station": "Taipei/Songshan Airport",
+  "neighbours": [
+   {
+    "icao": "RCUK",
+    "km": 30,
+    "name": "Pa Kuei/Bakuai"
+   },
+   {
+    "icao": "RCGM",
+    "km": 31,
+    "name": "Taoyuan"
+   },
+   {
+    "icao": "RCTP",
+    "km": 32,
+    "name": "Taipei/Taoyuan Airport"
+   },
+   {
+    "icao": "RCMS",
+    "km": 42,
+    "name": "Ilan"
+   },
+   {
+    "icao": "RCPO",
+    "km": 68,
+    "name": "Hsinchu "
+   }
+  ]
+ },
+ {
+  "city": "Chongqing",
+  "tzKey": "Chongqing",
+  "icao": "ZUCK",
+  "station": "Chongqing/Jiangbei International",
+  "neighbours": []
+ },
+ {
+  "city": "Beijing",
+  "tzKey": "Beijing",
+  "icao": "ZBAA",
+  "station": "Beijing International",
+  "neighbours": [
+   {
+    "icao": "ZBAD",
+    "km": 67,
+    "name": "Beijing/Daxing Airport"
+   }
+  ]
+ },
+ {
+  "city": "Wuhan",
+  "tzKey": "Wuhan",
+  "icao": "ZHHH",
+  "station": "Wuhan/Tianhe International",
+  "neighbours": []
+ },
+ {
+  "city": "Chengdu",
+  "tzKey": "Chengdu",
+  "icao": "ZUUU",
+  "station": "Chengdu/Shuangliu International",
+  "neighbours": [
+   {
+    "icao": "ZUTF",
+    "km": 56,
+    "name": "Chengdu/Tianfu Airport"
+   }
+  ]
+ },
+ {
+  "city": "Shenzhen",
+  "tzKey": "Shenzhen",
+  "icao": "ZGSZ",
+  "station": "Shenzhen/Boan International",
+  "neighbours": [
+   {
+    "icao": "VHHH",
+    "km": 39,
+    "name": "Hong Kong International"
+   },
+   {
+    "icao": "VHCH",
+    "km": 53,
+    "name": "Cheung Chau"
+   },
+   {
+    "icao": "VMMC",
+    "km": 59,
+    "name": "Macao International"
+   }
+  ]
+ },
+ {
+  "city": "Moscow",
+  "tzKey": "Moscow",
+  "icao": "UUWW",
+  "station": "Moscow/Vnukovo Airport",
+  "neighbours": [
+   {
+    "icao": "UUMO",
+    "km": 18,
+    "name": "Ostafyevo International"
+   },
+   {
+    "icao": "UUEE",
+    "km": 43,
+    "name": "Moscow/Sheremetyevo International"
+   },
+   {
+    "icao": "UUDD",
+    "km": 45,
+    "name": "Moscow/Domodedovo Airport"
+   },
+   {
+    "icao": "UUBW",
+    "km": 56,
+    "name": "Moscow/Ramenskoye Airport"
+   }
+  ]
+ },
+ {
+  "city": "Istanbul",
+  "tzKey": "Istanbul",
+  "icao": "LTFM",
+  "station": "Istanbul Airport",
+  "neighbours": [
+   {
+    "icao": "LTBA",
+    "km": 32,
+    "name": "Istanbul/Ataturk International"
+   },
+   {
+    "icao": "LTFJ",
+    "km": 62,
+    "name": "Istanbul/Gokcen International"
+   },
+   {
+    "icao": "LTBU",
+    "km": 70,
+    "name": "Corlu Airport"
+   }
+  ]
+ },
+ {
+  "city": "Busan",
+  "tzKey": "Busan",
+  "icao": "RKPK",
+  "station": "Busan/Gimhae International",
+  "neighbours": [
+   {
+    "icao": "RKPU",
+    "km": 55,
+    "name": "Ulsan"
+   },
+   {
+    "icao": "RKPS",
+    "km": 80,
+    "name": "Sacheon Airport"
+   }
+  ]
+ },
+ {
+  "city": "Amsterdam",
+  "tzKey": "Amsterdam",
+  "icao": "EHAM",
+  "station": "Amsterdam/Schiphol Airport",
+  "neighbours": [
+   {
+    "icao": "EHVB",
+    "km": 30,
+    "name": "Valkenburg )"
+   },
+   {
+    "icao": "EHDB",
+    "km": 36,
+    "name": "De Bilt"
+   },
+   {
+    "icao": "EHSB",
+    "km": 39,
+    "name": "Soesterberg"
+   },
+   {
+    "icao": "EHRD",
+    "km": 47,
+    "name": "Rotterdam/The Hague Airport"
+   },
+   {
+    "icao": "EHQS",
+    "km": 51,
+    "name": "Hollandse Kust Zuid Alpha Heliport"
+   },
+   {
+    "icao": "EHLE",
+    "km": 52,
+    "name": "Lelystad Airport"
+   },
+   {
+    "icao": "EHQN",
+    "km": 52,
+    "name": "Hollandse Kust Noord Heliport"
+   },
+   {
+    "icao": "EHKD",
+    "km": 68,
+    "name": "Den Helder Airport"
+   },
+   {
+    "icao": "EHQW",
+    "km": 78,
+    "name": "Hollandse Kust West Alpha Heliport"
+   },
+   {
+    "icao": "EHDL",
+    "km": 80,
+    "name": "Deelen"
+   },
+   {
+    "icao": "EHQE",
+    "km": 80,
+    "name": "Hoorn-A Sea"
+   }
+  ]
+ },
+ {
+  "city": "Helsinki",
+  "tzKey": "Helsinki",
+  "icao": "EFHK",
+  "station": "Helsinki/Vantaa Airport",
+  "neighbours": []
+ },
+ {
+  "city": "Kuala Lumpur",
+  "tzKey": "Kuala Lumpur",
+  "icao": "WMKK",
+  "station": "Kuala Lumpur International",
+  "neighbours": [
+   {
+    "icao": "WMSA",
+    "km": 46,
+    "name": "Kuala Lumpur/Shah Airport"
+   }
+  ]
+ },
+ {
+  "city": "Jeddah",
+  "tzKey": "Jeddah",
+  "icao": "OEJN",
+  "station": "Jeddah/King Abdulaziz International",
+  "neighbours": [
+   {
+    "icao": "OEJD",
+    "km": 21,
+    "name": "Jeddah"
+   }
+  ]
+ },
+ {
+  "city": "Cape Town",
+  "tzKey": "Cape Town",
+  "icao": "FACT",
+  "station": "Capetown International",
+  "neighbours": []
+ },
+ {
+  "city": "Guangzhou",
+  "tzKey": "Guangzhou",
+  "icao": "ZGGG",
+  "station": "Guangzhou/Baiyun International",
+  "neighbours": []
+ },
+ {
+  "city": "Qingdao",
+  "tzKey": "Qingdao",
+  "icao": "ZSQD",
+  "station": "Qingdao/Jiaodong Airport",
+  "neighbours": []
+ },
+ {
+  "city": "Manila",
+  "tzKey": "Manila",
+  "icao": "RPLL",
+  "station": "Manila/Aquino International",
+  "neighbours": []
+ },
+ {
+  "city": "NYC",
+  "tzKey": "NYC",
+  "icao": "KLGA",
+  "station": "New York/La Guardia Airport",
+  "neighbours": [
+   {
+    "icao": "KNYC",
+    "km": 7,
+    "name": "New York/Central Park"
+   },
+   {
+    "icao": "KJRB",
+    "km": 14,
+    "name": "New York/Downtown"
+   },
+   {
+    "icao": "KTEB",
+    "km": 17,
+    "name": "Teterboro Airport"
+   },
+   {
+    "icao": "KJFK",
+    "km": 18,
+    "name": "New York/JF Kennedy International"
+   },
+   {
+    "icao": "KEWR",
+    "km": 27,
+    "name": "Newark International"
+   },
+   {
+    "icao": "KHPN",
+    "km": 35,
+    "name": "White Plains/Westchester Cnty"
+   },
+   {
+    "icao": "KCDW",
+    "km": 36,
+    "name": "Caldwell/Essex Cnty"
+   },
+   {
+    "icao": "KLDJ",
+    "km": 36,
+    "name": "Linden Airport"
+   },
+   {
+    "icao": "KFRG",
+    "km": 39,
+    "name": "Farmingdale/Republic Airport"
+   },
+   {
+    "icao": "KMMU",
+    "km": 45,
+    "name": "Morristown Muni"
+   },
+   {
+    "icao": "KISP",
+    "km": 66,
+    "name": "Islip/Macarthur Airport"
+   },
+   {
+    "icao": "KBLM",
+    "km": 69,
+    "name": "Farmingdale/Monmouth Exec"
+   },
+   {
+    "icao": "KSMQ",
+    "km": 69,
+    "name": "Somerville/Somerset Airport"
+   },
+   {
+    "icao": "KDXR",
+    "km": 74,
+    "name": "Danbury Muni"
+   }
+  ]
+ },
+ {
+  "city": "Dallas",
+  "tzKey": "Dallas",
+  "icao": "KDAL",
+  "station": "Dallas/Love Field",
+  "neighbours": [
+   {
+    "icao": "KADS",
+    "km": 14,
+    "name": "Dallas/Addison Airport"
+   },
+   {
+    "icao": "KNBE",
+    "km": 17,
+    "name": "Dallas "
+   },
+   {
+    "icao": "KRBD",
+    "km": 18,
+    "name": "Dallas/Executive Airport"
+   },
+   {
+    "icao": "KDFW",
+    "km": 19,
+    "name": "Dallas-Ft Worth International"
+   },
+   {
+    "icao": "KGPM",
+    "km": 26,
+    "name": "Grand Prairie Muni"
+   },
+   {
+    "icao": "KHQZ",
+    "km": 30,
+    "name": "Mesquite Metro"
+   },
+   {
+    "icao": "KLNC",
+    "km": 30,
+    "name": "Lancaster Airport"
+   },
+   {
+    "icao": "KGKY",
+    "km": 31,
+    "name": "Arlington Muni"
+   },
+   {
+    "icao": "KF46",
+    "km": 39,
+    "name": "Rockwall Muni"
+   },
+   {
+    "icao": "KJWY",
+    "km": 43,
+    "name": "Midlothian/Mid-Way Rgnl"
+   },
+   {
+    "icao": "KTKI",
+    "km": 45,
+    "name": "McKinney Muni"
+   },
+   {
+    "icao": "KAFW",
+    "km": 48,
+    "name": "Fort Worth/Alliance Airport"
+   },
+   {
+    "icao": "KFTW",
+    "km": 49,
+    "name": "Fort Worth/Meacham International"
+   },
+   {
+    "icao": "KDTO",
+    "km": 53,
+    "name": "Denton Muni"
+   }
+  ]
+ },
+ {
+  "city": "Atlanta",
+  "tzKey": "Atlanta",
+  "icao": "KATL",
+  "station": "Atlanta/Hartsfield-Jackson International",
+  "neighbours": [
+   {
+    "icao": "KFTY",
+    "km": 18,
+    "name": "Atlanta/Fulton Cnty"
+   },
+   {
+    "icao": "KHMP",
+    "km": 28,
+    "name": "Hampton/Henry Cnty"
+   },
+   {
+    "icao": "KPDK",
+    "km": 31,
+    "name": "Atlanta/Dekalb-Peachtree Airport"
+   },
+   {
+    "icao": "KFFC",
+    "km": 33,
+    "name": "Peachtree City/Falcon Field"
+   },
+   {
+    "icao": "KMGE",
+    "km": 33,
+    "name": "Marietta/Dobbins AFB"
+   },
+   {
+    "icao": "KRYY",
+    "km": 45,
+    "name": "Marietta/Cobb Cnty"
+   },
+   {
+    "icao": "K6A2",
+    "km": 47,
+    "name": "Griffin/Spalding Cnty"
+   },
+   {
+    "icao": "KCCO",
+    "km": 47,
+    "name": "Newnan/Coweta Cnty"
+   },
+   {
+    "icao": "K9A1",
+    "km": 55,
+    "name": "Covington Muni"
+   },
+   {
+    "icao": "KCVC",
+    "km": 55,
+    "name": "Covington Muni"
+   },
+   {
+    "icao": "KPUJ",
+    "km": 55,
+    "name": "Dallas/Paulding Cnty"
+   },
+   {
+    "icao": "KLZU",
+    "km": 59,
+    "name": "Lawrenceville/Gwinnett Cnty"
+   },
+   {
+    "icao": "KCTJ",
+    "km": 66,
+    "name": "Carrollton/W Georgia Rgnl"
+   },
+   {
+    "icao": "KVPC",
+    "km": 66,
+    "name": "Cartersville Airport"
+   }
+  ]
+ },
+ {
+  "city": "Miami",
+  "tzKey": "Miami",
+  "icao": "KMIA",
+  "station": "Miami International",
+  "neighbours": [
+   {
+    "icao": "KOPF",
+    "km": 14,
+    "name": "Miami/Opa Locka Airport"
+   },
+   {
+    "icao": "KTMB",
+    "km": 20,
+    "name": "Miami Exec Airport"
+   },
+   {
+    "icao": "KHWO",
+    "km": 25,
+    "name": "Hollywood/North Perry Airport"
+   },
+   {
+    "icao": "KHST",
+    "km": 34,
+    "name": "Homestead AFB"
+   },
+   {
+    "icao": "KFLL",
+    "km": 36,
+    "name": "Ft Lauderdale-Hollywood International"
+   },
+   {
+    "icao": "KFXE",
+    "km": 48,
+    "name": "Ft Lauderdale Exec"
+   },
+   {
+    "icao": "KK70",
+    "km": 52,
+    "name": "Key Largo/Ocean Reef Airport"
+   },
+   {
+    "icao": "KPMP",
+    "km": 55,
+    "name": "Pompano Beach Airport"
+   },
+   {
+    "icao": "KBCT",
+    "km": 69,
+    "name": "Boca Raton Airport"
+   }
+  ]
+ },
+ {
+  "city": "Chicago",
+  "tzKey": "Chicago",
+  "icao": "KORD",
+  "station": "Chicago/O'Hare International",
+  "neighbours": [
+   {
+    "icao": "K06C",
+    "km": 15,
+    "name": "Schaumburg Rgnl"
+   },
+   {
+    "icao": "KPWK",
+    "km": 18,
+    "name": "Chicago Exec"
+   },
+   {
+    "icao": "KMDW",
+    "km": 24,
+    "name": "Chicago/Midway International"
+   },
+   {
+    "icao": "KDPA",
+    "km": 27,
+    "name": "Dupage Cnty Airport"
+   },
+   {
+    "icao": "KLOT",
+    "km": 42,
+    "name": "Romeoville/Lewis Univ Airport"
+   },
+   {
+    "icao": "KARR",
+    "km": 50,
+    "name": "Aurora Muni"
+   },
+   {
+    "icao": "KUGN",
+    "km": 52,
+    "name": "Waukegan Rgnl"
+   },
+   {
+    "icao": "KJOT",
+    "km": 53,
+    "name": "Joliet Rgnl"
+   },
+   {
+    "icao": "KIGQ",
+    "km": 57,
+    "name": "Chicago/Lansing Muni"
+   },
+   {
+    "icao": "KGYY",
+    "km": 58,
+    "name": "Gary International"
+   },
+   {
+    "icao": "KDKB",
+    "km": 64,
+    "name": "DeKalb/Taylor Muni"
+   },
+   {
+    "icao": "KC09",
+    "km": 71,
+    "name": "Morris Muni"
+   },
+   {
+    "icao": "KENW",
+    "km": 71,
+    "name": "Kenosha Rgnl"
+   }
+  ]
+ },
+ {
+  "city": "Austin",
+  "tzKey": "Austin",
+  "icao": "KAUS",
+  "station": "Austin/Bergstrom International",
+  "neighbours": [
+   {
+    "icao": "KATT",
+    "km": 17,
+    "name": "Austin/Camp Mabry"
+   },
+   {
+    "icao": "KEDC",
+    "km": 26,
+    "name": "Austin/Executive Airport"
+   },
+   {
+    "icao": "KHYI",
+    "km": 37,
+    "name": "San Marcos Muni"
+   },
+   {
+    "icao": "KRYW",
+    "km": 45,
+    "name": "Lago Vista/Allen Airport"
+   },
+   {
+    "icao": "KT74",
+    "km": 49,
+    "name": "Taylor Muni"
+   },
+   {
+    "icao": "KGTU",
+    "km": 55,
+    "name": "Georgetown Muni"
+   },
+   {
+    "icao": "KBAZ",
+    "km": 63,
+    "name": "New Braunfels Muni"
+   },
+   {
+    "icao": "KGYB",
+    "km": 68,
+    "name": "Giddings/Lee Cnty"
+   },
+   {
+    "icao": "KSEQ",
+    "km": 72,
+    "name": "Seguin/Randolph AUX"
+   },
+   {
+    "icao": "KDZB",
+    "km": 75,
+    "name": "Marble Falls/Horseshoe Bay Airport"
+   },
+   {
+    "icao": "KT20",
+    "km": 76,
+    "name": "Gonzales Muni"
+   },
+   {
+    "icao": "K3T5",
+    "km": 77,
+    "name": "LaGrange/Fayette Rgnl"
+   }
+  ]
+ },
+ {
+  "city": "Houston",
+  "tzKey": "Houston",
+  "icao": "KHOU",
+  "station": "Houston/Hobby Airport",
+  "neighbours": [
+   {
+    "icao": "KEFD",
+    "km": 13,
+    "name": "Houston/Ellington Airport"
+   },
+   {
+    "icao": "KMCJ",
+    "km": 13,
+    "name": "Houston/Rice Mem Hospital"
+   },
+   {
+    "icao": "KLVJ",
+    "km": 15,
+    "name": "Houston/Pearland Rgnl"
+   },
+   {
+    "icao": "KT41",
+    "km": 21,
+    "name": "La Porte Muni"
+   },
+   {
+    "icao": "KAXH",
+    "km": 24,
+    "name": "Houston/SW Airport"
+   },
+   {
+    "icao": "KSGR",
+    "km": 36,
+    "name": "Houston/Sugar Land Rgnl"
+   },
+   {
+    "icao": "KIAH",
+    "km": 38,
+    "name": "Houston/Bush International"
+   },
+   {
+    "icao": "KIWS",
+    "km": 42,
+    "name": "Houston/West Houston Airport"
+   },
+   {
+    "icao": "KDWH",
+    "km": 54,
+    "name": "Houston/Hooks Mem"
+   },
+   {
+    "icao": "KGLS",
+    "km": 58,
+    "name": "Galveston/Scholes International"
+   },
+   {
+    "icao": "KLBX",
+    "km": 62,
+    "name": "Angleton/Texas Gulf Coast Rgnl"
+   },
+   {
+    "icao": "KTME",
+    "km": 63,
+    "name": "Houston/Executive Airport"
+   },
+   {
+    "icao": "KT78",
+    "km": 74,
+    "name": "Liberty Muni"
+   }
+  ]
+ },
+ {
+  "city": "Los Angeles",
+  "tzKey": "Los Angeles",
+  "icao": "KLAX",
+  "station": "Los Angeles International",
+  "neighbours": [
+   {
+    "icao": "KHHR",
+    "km": 5,
+    "name": "Hawthorne Muni"
+   },
+   {
+    "icao": "KSMO",
+    "km": 11,
+    "name": "Santa Monica Muni"
+   },
+   {
+    "icao": "KTOA",
+    "km": 16,
+    "name": "Torrance Muni"
+   },
+   {
+    "icao": "KFHM",
+    "km": 20,
+    "name": "Los Angeles Downtown"
+   },
+   {
+    "icao": "KLGB",
+    "km": 26,
+    "name": "Long Beach Airport"
+   },
+   {
+    "icao": "KBUR",
+    "km": 29,
+    "name": "Burbank/Bob Hope Airport"
+   },
+   {
+    "icao": "KVNY",
+    "km": 32,
+    "name": "Van Nuys Airport"
+   },
+   {
+    "icao": "KSLI",
+    "km": 36,
+    "name": "Los Alamitos AAF"
+   },
+   {
+    "icao": "KWHP",
+    "km": 36,
+    "name": "Los Angeles/Whiteman Airport"
+   },
+   {
+    "icao": "KEMT",
+    "km": 37,
+    "name": "El Monte Airport"
+   },
+   {
+    "icao": "KFUL",
+    "km": 38,
+    "name": "Fullerton Muni"
+   },
+   {
+    "icao": "KSNA",
+    "km": 56,
+    "name": "Santa Ana/Wayne Airport"
+   },
+   {
+    "icao": "KPOC",
+    "km": 59,
+    "name": "La Verne/Brackett Field"
+   },
+   {
+    "icao": "KCNO",
+    "km": 70,
+    "name": "Chino Airport"
+   }
+  ]
+ },
+ {
+  "city": "Mexico City",
+  "tzKey": "Mexico City",
+  "icao": "MMMX",
+  "station": "Mexico City International",
+  "neighbours": [
+   {
+    "icao": "MMSM",
+    "km": 37,
+    "name": "Santa Lucia"
+   },
+   {
+    "icao": "MMPB",
+    "km": 79,
+    "name": "Puebla/Serdan International"
+   }
+  ]
+ },
+ {
+  "city": "Sao Paulo",
+  "tzKey": "Sao Paulo",
+  "icao": "SBGR",
+  "station": "Sao Paulo International",
+  "neighbours": [
+   {
+    "icao": "SBMT",
+    "km": 19,
+    "name": "Campo de Marte Airport"
+   },
+   {
+    "icao": "SBSP",
+    "km": 29,
+    "name": "Sao Paulo/Congonhas"
+   },
+   {
+    "icao": "SBSJ",
+    "km": 66,
+    "name": "Sao Jose dos Campos Airport"
+   }
+  ]
+ },
+ {
+  "city": "Buenos Aires",
+  "tzKey": "Buenos Aires",
+  "icao": "SAEZ",
+  "station": "Buenos Aires/Pistarini Airport",
+  "neighbours": [
+   {
+    "icao": "SADM",
+    "km": 19,
+    "name": "Buenos Aires/Moron"
+   },
+   {
+    "icao": "SADP",
+    "km": 25,
+    "name": "El Palomar Airport"
+   },
+   {
+    "icao": "SABA",
+    "km": 27,
+    "name": "Buenos Aires "
+   },
+   {
+    "icao": "SABE",
+    "km": 31,
+    "name": "Buenos Aires/Newbery Airport"
+   },
+   {
+    "icao": "SADD",
+    "km": 37,
+    "name": "Don Torcuato Airport"
+   },
+   {
+    "icao": "SADJ",
+    "km": 37,
+    "name": "Mariano Moreno Airport"
+   },
+   {
+    "icao": "SADF",
+    "km": 41,
+    "name": "San Fernando International"
+   },
+   {
+    "icao": "SADL",
+    "km": 61,
+    "name": "La Plata Airport"
+   }
+  ]
+ },
+ {
+  "city": "Toronto",
+  "tzKey": "Toronto",
+  "icao": "CYYZ",
+  "station": "Toronto/Pearson International",
+  "neighbours": [
+   {
+    "icao": "CXTO",
+    "km": 18,
+    "name": "Toronto City"
+   },
+   {
+    "icao": "CYTZ",
+    "km": 20,
+    "name": "Toronto/Bishop Airport"
+   },
+   {
+    "icao": "CYKZ",
+    "km": 30,
+    "name": "Toronto/Buttonville Muni"
+   },
+   {
+    "icao": "CWWB",
+    "km": 44,
+    "name": "Burlington Pier"
+   },
+   {
+    "icao": "CXHM",
+    "km": 49,
+    "name": "Hamilton/Mt Hope"
+   },
+   {
+    "icao": "CXVN",
+    "km": 58,
+    "name": "Vineland"
+   },
+   {
+    "icao": "CWWZ",
+    "km": 59,
+    "name": "Port Weller"
+   },
+   {
+    "icao": "CYHM",
+    "km": 61,
+    "name": "Hamilton/Munro International"
+   },
+   {
+    "icao": "CWET",
+    "km": 62,
+    "name": "Egbert "
+   },
+   {
+    "icao": "CXET",
+    "km": 63,
+    "name": "Egbert CS"
+   },
+   {
+    "icao": "CZEL",
+    "km": 63,
+    "name": "Elora"
+   },
+   {
+    "icao": "CYOO",
+    "km": 64,
+    "name": "Oshawa Airport"
+   },
+   {
+    "icao": "CYSN",
+    "km": 65,
+    "name": "St Catharines/Niagara Airport"
+   },
+   {
+    "icao": "CYKF",
+    "km": 66,
+    "name": "Waterloo International"
+   }
+  ]
+ },
+ {
+  "city": "Seattle",
+  "tzKey": "Seattle",
+  "icao": "KSEA",
+  "station": "Seattle-Tacoma International",
+  "neighbours": [
+   {
+    "icao": "KRNT",
+    "km": 9,
+    "name": "Renton Muni"
+   },
+   {
+    "icao": "KBFI",
+    "km": 11,
+    "name": "Seattle/Boeing Field"
+   },
+   {
+    "icao": "KTIW",
+    "km": 28,
+    "name": "Tacoma Narrows Airport"
+   },
+   {
+    "icao": "KPWT",
+    "km": 34,
+    "name": "Bremerton Airport"
+   },
+   {
+    "icao": "KTCM",
+    "km": 35,
+    "name": "Tacoma/McChord AFB"
+   },
+   {
+    "icao": "KPLU",
+    "km": 38,
+    "name": "Tacoma/Pierce Cnty"
+   },
+   {
+    "icao": "KGRF",
+    "km": 45,
+    "name": "Fort Lewis/Gray AAF"
+   },
+   {
+    "icao": "KPAE",
+    "km": 53,
+    "name": "Everett/Paine Field"
+   },
+   {
+    "icao": "KSHN",
+    "km": 66,
+    "name": "Shelton/Sanderson Field"
+   },
+   {
+    "icao": "KOLM",
+    "km": 69,
+    "name": "Olympia Rgnl"
+   },
+   {
+    "icao": "K0S9",
+    "km": 77,
+    "name": "Port Townsend/Jefferson Cnty"
+   }
+  ]
+ },
+ {
+  "city": "Denver",
+  "tzKey": "Denver",
+  "icao": "KDEN",
+  "station": "Denver International",
+  "neighbours": [
+   {
+    "icao": "KCFO",
+    "km": 11,
+    "name": "Denver/Colorado Air and Space Port"
+   },
+   {
+    "icao": "KFTG",
+    "km": 11,
+    "name": "Denver/Front Range Airport"
+   },
+   {
+    "icao": "KBKF",
+    "km": 17,
+    "name": "Buckley SFB"
+   },
+   {
+    "icao": "KAPA",
+    "km": 36,
+    "name": "Denver/Centennial Airport"
+   },
+   {
+    "icao": "KEIK",
+    "km": 38,
+    "name": "Erie Muni"
+   },
+   {
+    "icao": "KBJC",
+    "km": 39,
+    "name": "Rocky Mtn Metro"
+   },
+   {
+    "icao": "KBDU",
+    "km": 53,
+    "name": "Boulder Muni"
+   },
+   {
+    "icao": "KLMO",
+    "km": 55,
+    "name": "Longmont/Brand Airport"
+   },
+   {
+    "icao": "KGXY",
+    "km": 65,
+    "name": "Greeley/Weld Cnty Airport"
+   },
+   {
+    "icao": "KFNL",
+    "km": 73,
+    "name": "Fort Collins/N Colorado Rgnl"
+   }
+  ]
+ },
+ {
+  "city": "San Francisco",
+  "tzKey": "San Francisco",
+  "icao": "KSFO",
+  "station": "San Francisco International",
+  "neighbours": [
+   {
+    "icao": "KOAK",
+    "km": 16,
+    "name": "Oakland International"
+   },
+   {
+    "icao": "KSQL",
+    "km": 16,
+    "name": "San Carlos Airport"
+   },
+   {
+    "icao": "KHAF",
+    "km": 17,
+    "name": "Half Moon Bay Airport"
+   },
+   {
+    "icao": "KNGZ",
+    "km": 18,
+    "name": "Alameda/Alameda NAS"
+   },
+   {
+    "icao": "KHWD",
+    "km": 22,
+    "name": "Hayward Exec"
+   },
+   {
+    "icao": "KPAO",
+    "km": 29,
+    "name": "Palo Alto Airport"
+   },
+   {
+    "icao": "KNUQ",
+    "km": 37,
+    "name": "Moffett Fed Airfld"
+   },
+   {
+    "icao": "KLVK",
+    "km": 49,
+    "name": "Livermore Muni"
+   },
+   {
+    "icao": "KSJC",
+    "km": 49,
+    "name": "San Jose International Airport"
+   },
+   {
+    "icao": "KCCR",
+    "km": 50,
+    "name": "Concord/Buchanan Field"
+   },
+   {
+    "icao": "KRHV",
+    "km": 58,
+    "name": "San Jose/Reid-Hillview Airport"
+   },
+   {
+    "icao": "KDVO",
+    "km": 60,
+    "name": "Novato/Gnoss Field"
+   },
+   {
+    "icao": "KAPC",
+    "km": 66,
+    "name": "Napa Cnty Airport"
+   },
+   {
+    "icao": "KC83",
+    "km": 69,
+    "name": "Byron Airport"
+   }
+  ]
+ },
+ {
+  "city": "Panama City",
+  "tzKey": "Panama City",
+  "icao": "MPMG",
+  "station": "Panama/Gelabert International",
+  "neighbours": [
+   {
+    "icao": "MPLB",
+    "km": 1,
+    "name": "Albrook AFS / B"
+   },
+   {
+    "icao": "MPHO",
+    "km": 7,
+    "name": "Canal Zone/Howa"
+   },
+   {
+    "icao": "MPPA",
+    "km": 8,
+    "name": "Panama Pacifico Airport"
+   },
+   {
+    "icao": "MPTO",
+    "km": 21,
+    "name": "Tocumen International"
+   },
+   {
+    "icao": "MPEJ",
+    "km": 55,
+    "name": "Colon/Jimenez Airport"
+   },
+   {
+    "icao": "MPFS",
+    "km": 62,
+    "name": "Ft Sherman Roco"
+   }
+  ]
+ }
+]

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StationWatch: can you trust the thermometer?</title>
+<meta name="description" content="Daily temperature markets pay out on a single weather station. StationWatch compares it with its neighbours and says when a reading looks wrong.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F3F8F5'/%3E%3Cpath d='M2 22h10l4-16 4 16h10' fill='none' stroke='%234B2FC4' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <strong class="brand">StationWatch</strong>
+  <p id="updated" role="status">Loading the latest readings</p>
+</header>
+<main>
+  <section class="intro">
+    <h1>Can you trust the thermometer that settles the market?</h1>
+    <p>Daily temperature markets pay out on one weather station. StationWatch compares that station with its neighbours and says when a reading looks wrong, before the market settles.</p>
+  </section>
+
+  <section class="case" aria-labelledby="case-title">
+    <div class="case-head">
+      <h2 id="case-title">Paris Charles de Gaulle, April 2026</h2>
+      <div class="days" role="group" aria-label="Choose a day" id="case-days"></div>
+    </div>
+    <div id="case-chart" class="strip"></div>
+    <p id="case-text" class="case-text"></p>
+  </section>
+
+  <section aria-labelledby="live-title">
+    <h2 id="live-title">Stations today</h2>
+    <p id="summary" class="lead"></p>
+    <ul id="stations" class="stations"></ul>
+    <details id="unchecked" hidden>
+      <summary></summary>
+      <p>A station needs at least four neighbours within 80 km that report at about the same time. These do not have them yet, so StationWatch gives no verdict.</p>
+      <ul></ul>
+    </details>
+  </section>
+
+  <section aria-labelledby="accuracy-title" class="accuracy">
+    <h2 id="accuracy-title">How often it is right</h2>
+    <p>The rule was set on Paris, then run unchanged on 12 other cities for 2026. We altered single readings on ordinary days and counted how many it caught.</p>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Simulated change to the day’s high</th><th scope="col">Sudden spike</th><th scope="col">Slow warming over 3 hours</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">4 °C higher</th><td>99% caught</td><td>82% caught</td></tr>
+        <tr><th scope="row">3 °C higher</th><td>92% caught</td><td>62% caught</td></tr>
+        <tr><th scope="row">2 °C higher</th><td>69% caught</td><td>Not tested</td></tr>
+        <tr><th scope="row">1 °C higher</th><td>49% caught</td><td>Not tested</td></tr>
+      </tbody>
+    </table></div>
+    <p>On ordinary days it raises about 4 alerts per city per year (median). Cities by cold water get more: San Francisco had 23.</p>
+    <p>We know of only two real cases, both in Paris, and the rule was adjusted after seeing them.</p>
+  </section>
+</main>
+<footer>
+  <p>An unusual reading is not proof of tampering. Sensors fail, and local weather can surprise.</p>
+  <p>Live readings come from the Aviation Weather Center. StationWatch is independent, takes no bets and gives no trading advice.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
