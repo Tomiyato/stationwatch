@@ -12,13 +12,12 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: update
-  cancel-in-progress: false
-
 jobs:
   update:
     runs-on: ubuntu-latest
+    concurrency:
+      group: update
+      cancel-in-progress: false
     timeout-minutes: 12
     environment:
       name: github-pages
@@ -74,3 +73,24 @@ jobs:
           path: web
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  # GitHub's own schedule proved unreliable, so every run also starts the next one.
+  # The environment "next-update" holds this job for 15 minutes without using a machine.
+  # A newer run cancels an older one that is still waiting, so there is never more than one chain.
+  # To stop: disable the workflow under Actions.
+  next:
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: next-update
+    concurrency:
+      group: next-update
+      cancel-in-progress: true
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run update.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
