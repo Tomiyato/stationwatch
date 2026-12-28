@@ -1,7 +1,5 @@
 rule neighbours-4, src/rule.js 72acb4006bdd, src/models.json 271b4738ba3f, data h24
 EHAM: no usable days, too few of its neighbours reported
-no data for KAUS
-no data for KSEA
 
 the 16 stations of the 2026 test: 15 stations, 5482 station-days
        spike+1 spike+2 spike+3 spike+4  hour+1  hour+2  hour+3  hour+4  slow+1  slow+2  slow+3  slow+4   alerts/yr median  mean   max
@@ -15,16 +13,16 @@ first    48.6%   69.5%   93.8%   99.1%   51.7%   75.1%   95.7%   99.5%   27.3%  
 final    57.3%   88.0%   99.3%  100.0%   59.7%   90.4%   99.3%  100.0%   42.7%   79.1%   96.9%   99.5%         4.0       4.9    12
 while the day runs: +2 84%, +3 99%; days with any alert 6.3 a year
 
-stations never used while choosing the rule: 2 stations, 732 station-days
+stations never used while choosing the rule: 4 stations, 1464 station-days
        spike+1 spike+2 spike+3 spike+4  hour+1  hour+2  hour+3  hour+4  slow+1  slow+2  slow+3  slow+4   alerts/yr median  mean   max
-first    56.7%   72.1%   93.2%   99.0%   58.4%   78.3%   96.1%   98.9%   38.5%   52.0%   70.0%   84.8%        11.5      11.5    17
-final    58.8%   88.5%   98.8%   99.9%   59.6%   89.1%   98.9%   99.7%   46.7%   77.3%   97.0%   99.4%         4.5       4.5     6
-while the day runs: +2 85%, +3 98%; days with any alert 5.0 a year
+first    52.1%   69.6%   93.4%   99.2%   54.5%   74.6%   96.0%   99.4%   33.6%   47.4%   64.1%   82.6%         6.0       7.7    17
+final    58.3%   90.4%   99.3%   99.9%   59.6%   90.5%   99.3%   99.9%   44.1%   78.9%   97.9%   99.5%         3.5       3.7     6
+while the day runs: +2 87%, +3 99%; days with any alert 5.0 a year
 
 goal: at least 85% of single readings +2 (88.1%: met), at most 4 alerts per station per year, median (4.0: met)
 
 per station: days, alerts, +2 caught
-London 366d 4 90% | NYC 366d 5 93% | Dallas 366d 2 89% | Houston 366d 4 94% | Los Angeles 366d 2 90% | Chicago 366d 2 94% | San Francisco 366d 12 79% | Munich 366d 4 77% | Milan 362d 10 83% | Toronto 362d 5 83% | Atlanta 366d 4 86% | Miami 366d 6 95% | Denver 366d 3 82% | Paris CDG 366d 8 92% | Paris 366d 2 95%
+London 366d 4 90% | NYC 366d 5 93% | Dallas 366d 2 89% | Houston 366d 4 94% | Los Angeles 366d 2 90% | Chicago 366d 2 94% | San Francisco 366d 12 79% | Munich 366d 4 77% | Milan 362d 10 83% | Toronto 362d 5 83% | Atlanta 366d 4 86% | Miami 366d 6 95% | Denver 366d 3 82% | Paris CDG 366d 8 92% | Paris 366d 2 95% | Austin 366d 4 90% | Seattle 366d 2 95%
 
 every alert:
 EGLC 2024-02-22 11h read 13.0, neighbours 8.0, score 11.7/11.4
@@ -100,3 +98,9 @@ LFPG 2024-09-28 17h read 16.0, neighbours 14.0, score 12.0/8.7
 LFPG 2024-11-25 06h read 18.0, neighbours 15.0, score 11.6/8.7
 LFPB 2024-05-15 17h read 22.0, neighbours 20.0, score 10.8/10.5
 LFPB 2024-06-12 13h read 19.0, neighbours 16.5, score 10.7/10.5
+KAUS 2024-06-11 15h read 35.0, neighbours 25.8, score 16.3/12.2
+KAUS 2024-09-25 12h read 36.1, neighbours 32.2, score 12.6/12.2
+KAUS 2024-11-25 13h read 30.0, neighbours 26.1, score 14.4/12.2
+KAUS 2024-12-15 13h read 26.7, neighbours 23.8, score 13.9/12.2
+KSEA 2024-01-29 02h read 15.6, neighbours 9.4, score 17.6/7.2
+KSEA 2024-12-21 04h read 14.4, neighbours 7.2, score 35.3/7.2

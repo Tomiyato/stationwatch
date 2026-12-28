@@ -46,6 +46,8 @@ Learned on 2025, tested on 2026 at 16 stations (5,750 station-days) with simulat
 | False verdicts per station per year, median (goal: at most 4) | 4.1 | 4.0 |
 | False verdicts per station per year, worst station | 9 | 12, San Francisco |
 
+Miami, Denver, Austin and Seattle played no part in choosing the rule. On those four alone, 2024 gives 90% at +2 °C and 3.5 false verdicts a year. Austin and Seattle are not in the table because they were not in the 2026 test.
+
 Amsterdam is missing from 2024 because too few of its neighbours reported that year. After the run the script was changed only to leave out a station without data from the averages.
 
 In 2026, on ordinary days it gives about 4 false final verdicts per station per year (median), at most 9. Counting alerts that appear during the day and are later withdrawn, about 6 days a year have an alert. Before the day ends it catches 84% of single readings raised by 2 °C.
