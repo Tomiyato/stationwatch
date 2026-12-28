@@ -1,6 +1,17 @@
 # Backtest
 
-Python scripts behind the accuracy table. Python 3.12, standard library only (Windows also needs `pip install tzdata`). Run them from this folder.
+## Current rule (JavaScript)
+
+Needs the downloaded observations in `data/`: `y25_<ICAO>.csv` for 2025, `c_<ICAO>.csv` for 2026.
+
+- `explore.js`, `explore2.js`: compare candidate rules on 2025.
+- `shared.js`: check on 2025 that weather every station feels does not raise alerts.
+- `train.js`: learn from 2025 and write `src/models.json`.
+- `final.js`: the 2026 test behind the accuracy table.
+
+## First rule (Python)
+
+Python 3.12, standard library only (Windows also needs `pip install tzdata`). Run them from this folder.
 
 1. `stations.py` lists the stations that settle open temperature markets.
 2. Download https://aviationweather.gov/data/cache/stations.cache.json.gz to `data/stations.json.gz`, then run `neighbours.py`.

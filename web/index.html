@@ -44,18 +44,19 @@
 
   <section aria-labelledby="accuracy-title" class="accuracy">
     <h2 id="accuracy-title">How often it is right</h2>
-    <p>The rule was set on Paris, then run unchanged on 12 other cities for 2026. We altered single readings on ordinary days and counted how many it caught.</p>
+    <p>The rule learned from 2025 how each station usually moves with its neighbours. We then altered readings on ordinary days of 2026 at 16 stations and counted how many changes it caught:</p>
     <div class="scroll"><table>
-      <thead><tr><th scope="col">Simulated change to the day’s high</th><th scope="col">Sudden spike</th><th scope="col">Slow warming over 3 hours</th></tr></thead>
+      <thead><tr><th scope="col">Change to the day’s high</th><th scope="col">One reading</th><th scope="col">Held for an hour</th><th scope="col">Slow warming over 3 hours</th></tr></thead>
       <tbody>
-        <tr><th scope="row">4 °C higher</th><td>99% caught</td><td>82% caught</td></tr>
-        <tr><th scope="row">3 °C higher</th><td>92% caught</td><td>62% caught</td></tr>
-        <tr><th scope="row">2 °C higher</th><td>69% caught</td><td>Not tested</td></tr>
-        <tr><th scope="row">1 °C higher</th><td>49% caught</td><td>Not tested</td></tr>
+        <tr><th scope="row">4 °C higher</th><td>Over 99%</td><td>99%</td><td>96%</td></tr>
+        <tr><th scope="row">3 °C higher</th><td>97%</td><td>95%</td><td>85%</td></tr>
+        <tr><th scope="row">2 °C higher</th><td>80%</td><td>80%</td><td>64%</td></tr>
+        <tr><th scope="row">1 °C higher</th><td>57%</td><td>57%</td><td>39%</td></tr>
       </tbody>
     </table></div>
-    <p>On ordinary days it raises about 4 alerts per city per year (median). Cities by cold water get more: San Francisco had 23.</p>
-    <p>We know of only two real cases, both in Paris, and the rule was adjusted after seeing them.</p>
+    <p>On ordinary days it raises about 4 alerts per station per year (median), and at most 9.</p>
+    <p>It is weaker at some stations. In Miami and Denver, which played no part in choosing the rule, it caught 68% of single readings raised by 2 °C.</p>
+    <p>We know of only two real cases, both in Paris. The rule flags both, but we knew about them when we wrote it.</p>
   </section>
 </main>
 <footer>
