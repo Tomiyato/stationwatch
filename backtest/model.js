@@ -24,3 +24,8 @@ export function logistic(X, y, weight, rounds = 400, rate = 0.3) {
   for (let k = 0; k < rounds; k++) { const g = new Array(n).fill(0); X.forEach((x, r) => { let z = 0; for (let j = 0; j < n; j++) z += (w[j] * x[j]) / scale[j]; const e = (1 / (1 + Math.exp(-z)) - y[r]) * weight[r]; for (let j = 0; j < n; j++) g[j] += (e * x[j]) / scale[j]; }); for (let j = 0; j < n; j++) w[j] -= rate * (g[j] / total + 1e-4 * w[j]); }
   return w.map((v, j) => v / scale[j]);
 }
+
+/** Scores above this were seen about `perYear` times a year. -99 marks days with nothing to judge. */
+export const cutoff = (scores, perYear = 4) => [...scores].sort((a, b) => b - a)[Math.round((perYear * scores.length) / 365)];
+/** Halfway between the station's own cutoff and the shared one. A station with too few candidate days has no cutoff of its own. */
+export const limitFor = (own, shared) => (own > -99 ? (own + shared) / 2 : shared);

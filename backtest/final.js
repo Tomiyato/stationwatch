@@ -2,7 +2,7 @@
 // neighbours-2 was chosen on 2025 (explore.js, explore2.js) and committed before its single run on 2026.
 // neighbours-3 adds the 2-degree safeguard, also chosen on 2025 (shared.js), but after the 2026 result of neighbours-2 was known.
 import { AROUND, CITIES, attack, deciders, load, rng, stats, zoneOf } from "./lab.js";
-import { fit } from "./model.js";
+import { cutoff, fit, limitFor } from "./model.js";
 import { dayScore } from "../src/rule.js";
 import { median } from "../src/detector.js";
 const BUDGET = 4, half = (d) => Math.floor(Date.parse(d.day) / 12096e5) % 2;
@@ -16,11 +16,11 @@ for (const [city, icao, zone, before, after] of jobs) {
   const natural = S.days.map((d) => dayScore(S, cross[half(d)], d).top).sort((a, b) => b - a);
   data.push({ city, M, natural, T: load(after, icao, zone, S.ids) });
 }
-const cut = (list) => list[Math.round((BUDGET * list.length) / 365)], shared = cut(data.flatMap((s) => s.natural).sort((a, b) => b - a));
+const cut = (list) => cutoff(list, BUDGET), shared = cut(data.flatMap((s) => s.natural));
 const TESTS = ["spike", "hour", "slow"].flatMap((k) => [1, 2, 3, 4].map((n) => [k, n]));
 const report = {};
 for (const s of data) {
-  const limit = (cut(s.natural) + shared) / 2, T = s.T;
+  const limit = limitFor(cut(s.natural), shared), T = s.T;
   const RULE = { old: (d) => deciders(T, T.V, d).some((i) => (stats(T, T.V, d, i)?.before ?? -9) >= 3), new: (d) => dayScore(T, s.M, d).top > limit };
   s.limit = limit;
   for (const [name, fires] of Object.entries(RULE)) {

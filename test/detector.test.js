@@ -90,3 +90,11 @@ test("special reports do not count", () => {
   assert.equal(isRoutine({ metarType: "SPECI", rawOb: "SPECI KLGA 280205Z" }), false);
   assert.equal(isRoutine({ metarType: "METAR", rawOb: "METAR KLGA 280151Z" }), true);
 });
+
+test("every trained station has a sane threshold, the live neighbours it was trained on, and finite weights", () => {
+  for (const [icao, m] of Object.entries(MODELS)) {
+    assert.ok(m.limit > 4 && m.limit < 15, `${icao} threshold ${m.limit}`);
+    assert.ok(m.neighbours.length >= 4 && !m.neighbours.includes(icao), icao);
+    for (const v of Object.values(m.views)) assert.ok(v.w.length === m.neighbours.length + 1 && [...v.w, ...v.sd].every(Number.isFinite), icao);
+  }
+});
