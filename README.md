@@ -36,16 +36,28 @@ Learned on 2025, tested on 2026 at 16 stations (5,750 station-days) with simulat
 | +2 °C | 89% | 90% | 80% |
 | +1 °C | 58% | 61% | 43% |
 
-On ordinary days it gives about 4 false final verdicts per station per year (median), at most 9. Counting alerts that appear during the day and are later withdrawn, about 6 days a year have an alert. Before the day ends it catches 84% of single readings raised by 2 °C.
+**Checked once on 2024.** No version of the rule had seen that year. The rule, the test script and the goal were [committed](https://github.com/Tomiyato/stationwatch/commit/5d18c38a36997fe31236357b50808292d5fbab07) before the results were known, and nothing was adjusted afterwards:
+
+| | 2026, 16 stations | 2024, 15 stations |
+|---|---|---|
+| One reading +2 °C (goal: at least 85%) | 89% | 88% |
+| One reading +1 °C | 58% | 57% |
+| Slow warming +2 °C | 80% | 79% |
+| False verdicts per station per year, median (goal: at most 4) | 4.1 | 4.0 |
+| False verdicts per station per year, worst station | 9 | 12, San Francisco |
+
+Amsterdam is missing from 2024 because too few of its neighbours reported that year. After the run the script was changed only to leave out a station without data from the averages.
+
+In 2026, on ordinary days it gives about 4 false final verdicts per station per year (median), at most 9. Counting alerts that appear during the day and are later withdrawn, about 6 days a year have an alert. Before the day ends it catches 84% of single readings raised by 2 °C.
 
 What to keep in mind:
 
-- The 2026 data was looked at more than once: each version was chosen on 2025, but with earlier 2026 results known. Single readings raised by 2 °C were caught 70% of the time by the first rule, 77% by `neighbours-2`, 80% by `neighbours-3` and 89% by `neighbours-4`. A test on a year never used is still to come.
+- The 2026 data was looked at more than once: each version was chosen on 2025, but with earlier 2026 results known. Single readings raised by 2 °C were caught 70% of the time by the first rule, 77% by `neighbours-2`, 80% by `neighbours-3` and 89% by `neighbours-4`. That is why the 2024 check matters.
 - Miami and Denver played no part in choosing the rule. There it catches 87% at +2 °C, with about 6 false verdicts a year.
-- It is weakest in Munich and Denver, 78% at +2 °C.
+- It is weakest in Munich and Denver in 2026, 78% at +2 °C, and in Munich and San Francisco in 2024, 77% and 79%.
 - `neighbours-3` had one threshold for finished and running days. On 2025 data that would have shown an alert on about 19 days a year. `neighbours-4` fixes this.
 - Austin and Seattle are live but were not part of the 2026 test. Buenos Aires has too few usable days in 2025 and gets no verdict.
-- Three real cases are known. Both Paris days were known when the rule was written. The third, Chicago on 6 December 2026, was found by the rule (see below).
+- Four real cases are known. Both Paris days were known when the rule was written. The rule itself found the other two: Chicago on 6 December 2026 (see below) and New York LaGuardia on 30 June 2024. There, during a thunderstorm, `KLGA 302051Z COR` gave 25 °C in the body and 38.3 °C in the precise group (`T03830206`), while the neighbours read about 24 °C. We count LaGuardia among the false verdicts above, so the count is slightly too high.
 - Until 28 December the 2026 archive for Amsterdam and Dallas held only part of the reports. The table uses the complete archive; no figure moved by more than 1 point.
 - An alert is not proof of tampering.
 

@@ -17,6 +17,7 @@ for (const [icao, M] of Object.entries(MODELS)) {
   const S = load(files, icao, icao.startsWith("LFP") ? "Europe/Paris" : zoneOf(CITY[icao]), M.neighbours.map((k) => (k.length === 4 && k[0] === "K" ? k.slice(1) : k)));
   const days = prefix[0] === "h" ? S.days.filter((d) => d.day.startsWith("20" + prefix.slice(1))) : S.days;
   const RULES = { first: (d) => deciders(S, S.V, d).some((i) => (stats(S, S.V, d, i)?.before ?? -9) >= 3), final: (d) => dayScore(S, M, d).top > M.limit };
+  if (!days.length) { console.log(`${icao}: no usable days, too few of its neighbours reported`); continue; }
   const r = { icao, city: CITY[icao], days: days.length, rules: {} };
   for (const [name, fires] of Object.entries(RULES)) {
     const alerts = new Set(days.filter(fires)), hits = TESTS.map(() => [0, 0]);

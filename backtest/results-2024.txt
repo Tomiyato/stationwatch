@@ -1,0 +1,102 @@
+rule neighbours-4, src/rule.js 72acb4006bdd, src/models.json 271b4738ba3f, data h24
+EHAM: no usable days, too few of its neighbours reported
+no data for KAUS
+no data for KSEA
+
+the 16 stations of the 2026 test: 15 stations, 5482 station-days
+       spike+1 spike+2 spike+3 spike+4  hour+1  hour+2  hour+3  hour+4  slow+1  slow+2  slow+3  slow+4   alerts/yr median  mean   max
+first    49.7%   69.8%   93.8%   99.1%   52.6%   75.5%   95.8%   99.4%   28.8%   42.3%   60.9%   79.4%         4.0       7.5    22
+final    57.5%   88.1%   99.2%   99.9%   59.7%   90.2%   99.3%  100.0%   43.3%   78.8%   96.9%   99.5%         4.0       4.9    12
+while the day runs: +2 84%, +3 99%; days with any alert 6.1 a year
+
+stations used while choosing the rule: 13 stations, 4750 station-days
+       spike+1 spike+2 spike+3 spike+4  hour+1  hour+2  hour+3  hour+4  slow+1  slow+2  slow+3  slow+4   alerts/yr median  mean   max
+first    48.6%   69.5%   93.8%   99.1%   51.7%   75.1%   95.7%   99.5%   27.3%   40.8%   59.5%   78.6%         4.0       6.9    22
+final    57.3%   88.0%   99.3%  100.0%   59.7%   90.4%   99.3%  100.0%   42.7%   79.1%   96.9%   99.5%         4.0       4.9    12
+while the day runs: +2 84%, +3 99%; days with any alert 6.3 a year
+
+stations never used while choosing the rule: 2 stations, 732 station-days
+       spike+1 spike+2 spike+3 spike+4  hour+1  hour+2  hour+3  hour+4  slow+1  slow+2  slow+3  slow+4   alerts/yr median  mean   max
+first    56.7%   72.1%   93.2%   99.0%   58.4%   78.3%   96.1%   98.9%   38.5%   52.0%   70.0%   84.8%        11.5      11.5    17
+final    58.8%   88.5%   98.8%   99.9%   59.6%   89.1%   98.9%   99.7%   46.7%   77.3%   97.0%   99.4%         4.5       4.5     6
+while the day runs: +2 85%, +3 98%; days with any alert 5.0 a year
+
+goal: at least 85% of single readings +2 (88.1%: met), at most 4 alerts per station per year, median (4.0: met)
+
+per station: days, alerts, +2 caught
+London 366d 4 90% | NYC 366d 5 93% | Dallas 366d 2 89% | Houston 366d 4 94% | Los Angeles 366d 2 90% | Chicago 366d 2 94% | San Francisco 366d 12 79% | Munich 366d 4 77% | Milan 362d 10 83% | Toronto 362d 5 83% | Atlanta 366d 4 86% | Miami 366d 6 95% | Denver 366d 3 82% | Paris CDG 366d 8 92% | Paris 366d 2 95%
+
+every alert:
+EGLC 2024-02-22 11h read 13.0, neighbours 8.0, score 11.7/11.4
+EGLC 2024-06-02 18h read 23.0, neighbours 21.0, score 13.8/11.4
+EGLC 2024-08-06 10h read 24.0, neighbours 20.0, score 12.6/11.4
+EGLC 2024-12-19 01h read 13.0, neighbours 9.0, score 16.8/11.4
+KLGA 2024-02-11 00h read 12.8, neighbours 8.6, score 11.7/10.4
+KLGA 2024-06-22 13h read 33.9, neighbours 31.9, score 11.5/10.4
+KLGA 2024-06-30 16h read 38.3, neighbours 23.9, score 55.9/10.4
+KLGA 2024-07-15 19h read 34.4, neighbours 32.2, score 15.9/10.4
+KLGA 2024-08-25 15h read 30.6, neighbours 27.8, score 10.7/10.4
+KDAL 2024-05-30 10h read 26.1, neighbours 24.6, score 9.7/9.6
+KDAL 2024-06-11 14h read 28.9, neighbours 26.4, score 10.9/9.6
+KHOU 2024-06-18 13h read 32.8, neighbours 30.0, score 14.0/10.0
+KHOU 2024-07-21 12h read 35.0, neighbours 33.0, score 13.9/10.0
+KHOU 2024-08-30 15h read 30.6, neighbours 28.6, score 10.1/10.0
+KHOU 2024-12-18 12h read 26.7, neighbours 24.1, score 11.2/10.0
+KLAX 2024-10-04 11h read 27.8, neighbours 25.6, score 19.5/11.1
+KLAX 2024-11-03 14h read 25.0, neighbours 22.9, score 17.8/11.1
+KORD 2024-05-02 14h read 26.1, neighbours 23.0, score 15.1/10.4
+KORD 2024-07-29 13h read 28.3, neighbours 26.8, score 13.7/10.4
+KSFO 2024-03-16 15h read 21.7, neighbours 20.0, score 14.7/11.1
+KSFO 2024-04-09 14h read 21.7, neighbours 22.0, score 11.2/11.1
+KSFO 2024-04-17 14h read 24.4, neighbours 23.9, score 14.7/11.1
+KSFO 2024-05-10 13h read 26.7, neighbours 26.7, score 11.4/11.1
+KSFO 2024-05-20 11h read 22.2, neighbours 18.9, score 14.7/11.1
+KSFO 2024-07-04 14h read 30.0, neighbours 29.0, score 13.7/11.1
+KSFO 2024-09-23 15h read 30.0, neighbours 31.0, score 14.9/11.1
+KSFO 2024-09-27 14h read 30.0, neighbours 30.0, score 11.9/11.1
+KSFO 2024-10-01 15h read 34.4, neighbours 34.2, score 13.4/11.1
+KSFO 2024-10-03 15h read 31.1, neighbours 33.0, score 11.3/11.1
+KSFO 2024-10-05 15h read 34.4, neighbours 35.0, score 14.1/11.1
+KSFO 2024-10-06 15h read 36.7, neighbours 36.1, score 17.6/11.1
+EDDM 2024-03-23 08h read 14.0, neighbours 11.0, score 12.0/10.5
+EDDM 2024-07-12 19h read 27.0, neighbours 21.0, score 10.5/10.5
+EDDM 2024-09-11 13h read 18.0, neighbours 15.0, score 11.2/10.5
+EDDM 2024-11-16 15h read 8.0, neighbours 3.0, score 11.4/10.5
+LIMC 2024-01-18 14h read 10.0, neighbours 7.0, score 13.7/10.4
+LIMC 2024-01-19 12h read 11.0, neighbours 7.0, score 12.8/10.4
+LIMC 2024-01-27 15h read 21.0, neighbours 14.0, score 18.1/10.4
+LIMC 2024-04-01 16h read 18.0, neighbours 12.5, score 12.3/10.4
+LIMC 2024-04-21 14h read 17.0, neighbours 13.5, score 12.6/10.4
+LIMC 2024-08-02 16h read 33.0, neighbours 30.0, score 11.1/10.4
+LIMC 2024-08-07 14h read 33.0, neighbours 25.0, score 19.7/10.4
+LIMC 2024-10-04 16h read 18.0, neighbours 15.5, score 11.1/10.4
+LIMC 2024-11-20 12h read 15.0, neighbours 12.0, score 13.7/10.4
+LIMC 2024-12-15 15h read 10.0, neighbours 7.0, score 11.8/10.4
+CYYZ 2024-02-13 12h read 6.0, neighbours 3.0, score 13.4/10.8
+CYYZ 2024-02-28 12h read 16.0, neighbours 10.8, score 22.5/10.8
+CYYZ 2024-04-28 16h read 22.0, neighbours 19.7, score 13.8/10.8
+CYYZ 2024-07-24 15h read 27.0, neighbours 24.4, score 16.7/10.8
+CYYZ 2024-09-29 13h read 25.0, neighbours 20.0, score 11.2/10.8
+KATL 2024-06-27 14h read 32.8, neighbours 29.3, score 13.4/9.7
+KATL 2024-07-05 15h read 33.9, neighbours 30.5, score 9.9/9.7
+KATL 2024-09-01 14h read 34.4, neighbours 30.0, score 12.8/9.7
+KATL 2024-09-25 12h read 29.4, neighbours 25.3, score 14.7/9.7
+KMIA 2024-07-30 13h read 32.8, neighbours 31.7, score 11.7/9.7
+KMIA 2024-08-02 14h read 34.4, neighbours 32.9, score 12.3/9.7
+KMIA 2024-08-09 11h read 34.0, neighbours 31.2, score 11.2/9.7
+KMIA 2024-08-14 12h read 34.0, neighbours 31.7, score 11.1/9.7
+KMIA 2024-08-15 14h read 36.7, neighbours 31.8, score 11.9/9.7
+KMIA 2024-08-29 11h read 31.7, neighbours 26.4, score 10.8/9.7
+KDEN 2024-04-01 14h read 10.0, neighbours 7.9, score 11.2/11.0
+KDEN 2024-10-20 14h read 25.6, neighbours 22.0, score 14.0/11.0
+KDEN 2024-10-24 11h read 23.3, neighbours 21.0, score 15.1/11.0
+LFPG 2024-03-23 15h read 11.0, neighbours 9.0, score 10.9/8.7
+LFPG 2024-04-28 19h read 17.0, neighbours 14.5, score 10.7/8.7
+LFPG 2024-05-26 14h read 22.0, neighbours 20.0, score 9.6/8.7
+LFPG 2024-06-11 12h read 17.0, neighbours 15.5, score 9.2/8.7
+LFPG 2024-07-31 17h read 32.0, neighbours 29.0, score 11.3/8.7
+LFPG 2024-08-01 17h read 31.0, neighbours 28.5, score 9.9/8.7
+LFPG 2024-09-28 17h read 16.0, neighbours 14.0, score 12.0/8.7
+LFPG 2024-11-25 06h read 18.0, neighbours 15.0, score 11.6/8.7
+LFPB 2024-05-15 17h read 22.0, neighbours 20.0, score 10.8/10.5
+LFPB 2024-06-12 13h read 19.0, neighbours 16.5, score 10.7/10.5
