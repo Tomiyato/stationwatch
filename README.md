@@ -74,6 +74,16 @@ When a reading is unusual, StationWatch looks up the Polymarket prices from an h
 
 At 15:51 UTC O'Hare reported `10/09 A5959 ... T02000089`: 10 °C in the body, 20.0 °C in the group that settles the market, and an impossible pressure. Reports before and after said 10 °C, and so did the neighbours. The price of "62 °F or higher" was 0.05% before, 99.5% at 16:30 and 1.4% at 17:10. The market settled on 50-51 °F. The rule scores this day 57 against a threshold of 10. Live, the alert would have come with the next routine report at 16:51, after the price had already moved.
 
+## Use it from another program
+
+| Address | What it holds |
+|---|---|
+| [`api/v1/latest.json`](https://tomiyato.github.io/stationwatch/api/v1/latest.json) | Today's and yesterday's verdict for every station |
+| [`api/v1/verdicts.json`](https://tomiyato.github.io/stationwatch/api/v1/verdicts.json) | Final verdicts of the last 30 days |
+| [`alerts.xml`](https://tomiyato.github.io/stationwatch/alerts.xml) | A feed with one entry per alert, updated when the day is final |
+
+No key is needed. Programs on Solana read the records described in [`chain/`](chain/README.md) instead.
+
 ## Files
 
 | Path | What it is |
@@ -83,6 +93,8 @@ At 15:51 UTC O'Hare reported `10/09 A5959 ... T02000089`: 10 °C in the body, 20
 | `src/models.json` | What the rule learned about each station |
 | `src/detector.js` | The first rule, kept for comparison |
 | `src/collect.js` | Fetches METARs, judges every city, records finished days |
+| `src/publish.js` | Writes the API and the alert feed |
+| `chain/` | Records verdicts on Solana; example market that holds disputed payouts |
 | `web/` | The page |
 | `backtest/` | The study behind the accuracy table |
 | `.github/workflows/update.yml` | Refreshes the page about every 15 minutes |

@@ -45,7 +45,7 @@ ${entries.join("\n")}${entries.length ? "\n" : ""}</feed>
 `;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+export function publish() {
   const root = new URL("../", import.meta.url), at = (f) => new URL(f, root), json = (f) => (fs.existsSync(at(f)) ? JSON.parse(fs.readFileSync(at(f))) : null);
   const status = json("web/data/status.json"), chain = json("web/data/chain.json"), file = at("data/verdicts.jsonl");
   const verdicts = fs.existsSync(file) ? fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
@@ -55,3 +55,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   fs.writeFileSync(at("web/alerts.xml"), feed(verdicts, status));
   console.log(`api: ${status.cities.length} stations, ${verdicts.length} verdicts`);
 }
+if (process.argv[1] === fileURLToPath(import.meta.url)) publish();

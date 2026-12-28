@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/atom+xml" title="StationWatch alerts" href="alerts.xml">
 </head>
 <body>
 <header class="top">
@@ -58,6 +59,13 @@
     <p>A change of 1 °C is often as small as normal differences between stations, so it is missed about four times in ten or more.</p>
     <p>When a reading is unusual, we also look up what the market expected an hour earlier. If it gave that outcome less than 5%, the alert says so. From October to December the rule raised 8 alerts and the market check marked 2 of them. Both were single readings that jumped 5 °C or more and dropped straight back. The market never changes the verdict about the sensor.</p>
     <p>We know of three real cases. The rule was written knowing the two in Paris. The third it found by itself: on 6 December 2026 one report from Chicago O’Hare said 20 °C between readings of 10 °C. The market price of “62 °F or higher” went from under 1% to 99% and back within about an hour.</p>
+  </section>
+
+  <section aria-labelledby="use-title" class="accuracy">
+    <h2 id="use-title">Use it</h2>
+    <p>Follow the <a href="alerts.xml">alert feed</a> in any feed reader or chat bot that takes feeds. A new entry means a reading looks wrong; the same entry is updated when the day is final.</p>
+    <p>Programs can read <a href="api/v1/latest.json">the latest verdict for every station</a> and <a href="api/v1/verdicts.json">all final verdicts of the last 30 days</a>. Both are free, need no key and work from a browser.</p>
+    <p>The <a href="https://github.com/Tomiyato/stationwatch/tree/main/chain">source code</a> includes a recorder that writes each final verdict to Solana, and an example market program that reads it. That program pays at once when the reading does not matter to the outcome, and holds the payout when it does.</p>
   </section>
 </main>
 <footer>

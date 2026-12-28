@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collect } from "./collect.js";
+import { publish } from "./publish.js";
 const web = fileURLToPath(new URL("../web/", import.meta.url)), port = Number(process.env.PORT ?? 4173);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml" };
 http.createServer((req, res) => {
@@ -15,7 +16,7 @@ http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 }).listen(port, "127.0.0.1", () => console.log(`StationWatch: http://localhost:${port}`));
 async function loop() {
-  try { const r = await collect(); console.log(new Date().toISOString(), `${r.rows} records, ${r.failed.length} failed requests, ${r.cities.filter((c) => c.today?.status === "unusual").length} unusual`); }
+  try { const r = await collect(); publish(); console.log(new Date().toISOString(), `${r.rows} records, ${r.failed.length} failed requests, ${r.cities.filter((c) => c.today?.status === "unusual").length} unusual`); }
   catch (e) { console.error(new Date().toISOString(), "collection failed:", e.message); }
   setTimeout(loop, 10 * 60 * 1000);
 }
