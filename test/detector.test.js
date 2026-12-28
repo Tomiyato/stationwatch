@@ -4,6 +4,7 @@ import fs from "node:fs";
 import { analyse, bucket, dayFormatter } from "../src/detector.js";
 import { isRoutine, temperature } from "../src/metar.js";
 import { judge } from "../src/collect.js";
+import { chanceBefore, slug, span } from "../src/market.js";
 import { hourFormatter, prepare } from "../src/rule.js";
 
 const paris = JSON.parse(fs.readFileSync(new URL("fixtures/paris-april-2026.json", import.meta.url)));
@@ -105,4 +106,18 @@ test("new rule: warming spread over three hours is caught", () => {
   const add = high + 3 - slow.LFPG.find(([t]) => t === peak)[1];
   for (const r of slow.LFPG) if (r[0] <= peak && r[0] > peak - 10800) r[1] += add * (1 - (peak - r[0]) / 10800);
   assert.equal(verdict(slow, "2026-04-10").status, "unusual");
+});
+
+test("market ranges and addresses are read correctly", () => {
+  assert.deepEqual(["48-49°F", "48°F to 49°F", "56°F or higher", "37°F or below", "-6°C", "-6°C or below", "-1-0°F"].map(span), [[48, 49], [48, 49], [56, Infinity], [-Infinity, 37], [-6, -6], [-Infinity, -6], [-1, 0]]);
+  assert.equal(slug("Los Angeles", "2026-12-08"), "highest-temperature-in-los-angeles-on-december-8-2026");
+});
+
+test("market chance adds the ranges above and ignores prices from the last hour", () => {
+  const t = 100000, r = [{ lo: -Infinity, hi: 49 }, { lo: 50, hi: 51, p: [[t - 5000, 0.9], [t - 600, 0.1]] }, { lo: 52, hi: Infinity, p: [[t - 5000, 0.02], [t - 600, 0.9]] }];
+  assert.equal(chanceBefore(r, 20, true, t).chance, 0.02);           // 68 F
+  assert.equal(chanceBefore(r, 10, true, t).chance, 0.92);           // 50 F
+  assert.equal(chanceBefore(r, 5, true, t), null);                   // no price known
+  const quiet = [{ lo: -Infinity, hi: 49, p: [[t - 5000, 0.2]] }, { lo: 50, hi: 51, p: [[t - 5000, 0.77]] }, { lo: 52, hi: Infinity, p: [] }];
+  assert.ok(Math.abs(chanceBefore(quiet, 20, true, t).chance - 0.03) < 1e-9);       // nobody traded the top range: what is left over
 });

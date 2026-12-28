@@ -6,6 +6,7 @@ import { bucket, dayFormatter, median } from "./detector.js";
 import { dayScore, hourFormatter, prepare, RULE } from "./rule.js";
 import { isRoutine, temperature } from "./metar.js";
 import { TIMEZONES } from "./timezones.js";
+import { expectation } from "./market.js";
 
 const root = new URL("../", import.meta.url);
 const CITIES = JSON.parse(fs.readFileSync(new URL("src/cities.json", root)));
@@ -87,7 +88,18 @@ export async function collect(now = Math.floor(Date.now() / 1000)) {
 
   const seen = new Set(fs.existsSync(VERDICTS) ? fs.readFileSync(VERDICTS, "utf8").split("\n").filter(Boolean).map((l) => { const v = JSON.parse(l); return `${v.icao} ${v.day}`; }) : []);
   const series = (icao) => Object.entries(store.stations[icao] ?? {}).map(([t, v]) => [Number(t), v]).sort((a, b) => a[0] - b[0]);
-  const cities = CITIES.map((c) => {
+  // Ask the market once per suspicious reading and remember the answer. A failure never blocks the verdict; it is tried again next time.
+  store.market = Object.fromEntries(Object.entries(store.market ?? {}).filter(([, m]) => now - m.t < KEEP));
+  const ask = async (c, verdict) => {
+    if (!verdict?.alarm) return;
+    const { t, v } = verdict.alarm, key = `${c.icao} ${t} ${v}`;
+    try {
+      const m = store.market[key] ?? { t, ...(await expectation({ city: c.city, icao: c.icao, day: verdict.day, value: v, t })) };
+      if (m.chance !== undefined) store.market[key] = m;       // without an answer, ask again next time
+      const { t: _, ...rest } = m; verdict.alarm.market = rest;
+    } catch (e) { console.log(`market ${key}: ${e.message}`); }
+  };
+  const cities = await Promise.all(CITIES.map(async (c) => {
     const readings = series(c.icao), model = MODELS[c.icao], timezone = TIMEZONES[c.tzKey], fahrenheit = c.icao[0] === "K";
     const ids = model?.neighbours ?? c.neighbours.slice(0, 8).map((n) => n.icao), near = ids.map(series);
     const live = c.neighbours.filter((n) => { const k = ids.indexOf(n.icao); return k >= 0 && near[k].length && now - near[k].at(-1)[0] < 3 * 3600; });
@@ -97,6 +109,8 @@ export async function collect(now = Math.floor(Date.now() / 1000)) {
     const step = median(readings.slice(1).map((r, i) => r[0] - readings[i][0]));
     const last = S.R.at(-1), today = localDay(now), yesterday = localDay(now - 86400);
     const past = judge(S, model, yesterday, last.day > yesterday, step);
+    const current = judge(S, model, today, false, step);
+    await ask(c, past); await ask(c, current);
     if (past?.final && !seen.has(`${c.icao} ${yesterday}`)) {
       // Everything the verdict depends on: the day, the 3 hours before it and the first reading after it.
       const d = S.days.find((x) => x.day === yesterday), from = S.R[d.from].t - 10800;
@@ -106,9 +120,10 @@ export async function collect(now = Math.floor(Date.now() / 1000)) {
       fs.writeFileSync(new URL(`data/evidence/${yesterday}-${c.icao}.json`, root), JSON.stringify(used));
       fs.appendFileSync(VERDICTS, JSON.stringify(verdict) + "\n");
     }
-    return { ...base, today: judge(S, model, today, false, step), yesterday: past, last: { t: last.t, v: last.v, med: round1(last.med), n: last.n },
-      points: S.R.filter((r) => now - r.t < 36 * 3600).map((r) => [r.t, r.v, round1(r.med), r.min, r.max]) };
-  });
+    return { ...base, today: current, yesterday: past, last: { t: last.t, v: last.v, med: round1(last.med), n: last.n },
+      points: S.R.filter((r) => now - r.t < (past?.alarm ? 54 : 36) * 3600).map((r) => [r.t, r.v, round1(r.med), r.min, r.max]) };
+  }));
+  write(STORE, JSON.stringify(store));
   fs.mkdirSync(new URL("web/data/", root), { recursive: true });
   write(new URL("web/data/status.json", root), JSON.stringify({ updated: now, rule: RULE, failed: failed.length, cities }));
   return { rows: rows.length, failed, hours, cities };

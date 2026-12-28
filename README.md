@@ -27,16 +27,16 @@ Readings after the suspicious one count too, so an alert usually comes about an 
 
 ## Accuracy
 
-Learned on 2025, tested on 2026 at 16 stations (5,746 station-days) with simulated changes:
+Learned on 2025, tested on 2026 at 16 stations (5,750 station-days) with simulated changes:
 
 | Change to the day's high | One reading | Held for an hour | Slow warming over 3 hours |
 |---|---|---|---|
 | +4 °C | over 99% | over 99% | over 99% |
-| +3 °C | over 99% | 99% | 97% |
-| +2 °C | 89% | 90% | 79% |
+| +3 °C | over 99% | over 99% | 97% |
+| +2 °C | 89% | 90% | 80% |
 | +1 °C | 58% | 61% | 43% |
 
-On ordinary days it gives about 4 false final verdicts per station per year (median), at most 9. Counting alerts that appear during the day and are later withdrawn, about 6 days a year have an alert. Before the day ends it catches 83% of single readings raised by 2 °C.
+On ordinary days it gives about 4 false final verdicts per station per year (median), at most 9. Counting alerts that appear during the day and are later withdrawn, about 6 days a year have an alert. Before the day ends it catches 84% of single readings raised by 2 °C.
 
 What to keep in mind:
 
@@ -45,16 +45,41 @@ What to keep in mind:
 - It is weakest in Munich and Denver, 78% at +2 °C.
 - `neighbours-3` had one threshold for finished and running days. On 2025 data that would have shown an alert on about 19 days a year. `neighbours-4` fixes this.
 - Austin and Seattle are live but were not part of the 2026 test. Buenos Aires has too few usable days in 2025 and gets no verdict.
-- Only two real cases are known, both in Paris. The rule flags both, but they were known when it was written.
+- Three real cases are known. Both Paris days were known when the rule was written. The third, Chicago on 6 December 2026, was found by the rule (see below).
+- Until 28 December the 2026 archive for Amsterdam and Dallas held only part of the reports. The table uses the complete archive; no figure moved by more than 1 point.
 - An alert is not proof of tampering.
 
 We also tried a weather forecast issued a day ahead (Open-Meteo). On 2025 it added about 1 percentage point, because the neighbours already explain the weather, so it is not used. The experiment is in commit [`3311321`](https://github.com/Tomiyato/stationwatch/commit/3311321).
+
+## What the market expected
+
+When a reading is unusual, StationWatch looks up the Polymarket prices from an hour earlier and adds up the chance given to that reading's range and everything above it. Below 5%, the alert is marked as unlikely to the market.
+
+| Alerts | False per station per year | Single readings +2 °C | Slow warming +2 °C |
+|---|---|---|---|
+| Every alert, July to September 2026 | 8.9 | 91% | 77% |
+| Marked, July to September 2026 | 1.7 | 74% | 64% |
+| Every alert, October to December 2026 | 2.3 | 88% | 79% |
+| Marked, October to December 2026 | 0.6 | 79% | 73% |
+
+- The mark was designed on July to September and checked on October to December, at 15 stations. Prices from 2025 are too sparse to use (one point every 12 hours).
+- The counts are small: 8 alerts in the checking months, 2 of them marked. Both were single readings that jumped and dropped straight back: Chicago on 6 December (see below) and Miami on 15 December, 28 °C in a special report four minutes before 23.3 °C. The live page skips special reports.
+- An outcome nobody traded has no price. Then the chance is what the priced ranges below leave over.
+- The mark never changes the verdict about the sensor. Otherwise a raised reading could be hidden by buying the outcome first.
+- Mixing the price into the score itself added at most 5 points to any figure, so it is not done.
+- For 1 °C the mark helps less: the market often finds such an outcome plausible.
+- In 949 of 962 city-days our daily high matched the market's result. The differences we examined come from special reports, which the market does not count, and from the Chicago fault.
+
+### Chicago, 6 December 2026
+
+At 15:51 UTC O'Hare reported `10/09 A5959 ... T02000089`: 10 °C in the body, 20.0 °C in the group that settles the market, and an impossible pressure. Reports before and after said 10 °C, and so did the neighbours. The price of "62 °F or higher" was 0.05% before, 99.5% at 16:30 and 1.4% at 17:10. The market settled on 50-51 °F. The rule scores this day 57 against a threshold of 10. Live, the alert would have come with the next routine report at 16:51, after the price had already moved.
 
 ## Files
 
 | Path | What it is |
 |---|---|
 | `src/rule.js` | The rule |
+| `src/market.js` | What the market expected before an unusual reading |
 | `src/models.json` | What the rule learned about each station |
 | `src/detector.js` | The first rule, kept for comparison |
 | `src/collect.js` | Fetches METARs, judges every city, records finished days |
@@ -64,4 +89,4 @@ We also tried a weather forecast issued a day ahead (Open-Meteo). On 2025 it add
 
 Finished days are recorded on the [`data` branch](https://github.com/Tomiyato/stationwatch/tree/data): `verdicts.jsonl` has one line per station and day with a hash of the readings used, and `evidence/` has the readings themselves, from 3 hours before the day to the first reading after it.
 
-Observations: Aviation Weather Center. Backtest archive: Iowa Environmental Mesonet.
+Observations: Aviation Weather Center. Prices: Polymarket public data. Backtest archive: Iowa Environmental Mesonet.

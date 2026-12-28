@@ -25,7 +25,7 @@ function strip(box, { points, timezone, fahrenheit = false, name, alarm, label }
     const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", tabindex: 0, "aria-label": label });
     for (let u = lo; u <= hi; u += stepY / 2) root.append(svg("path", { d: `M${L},${yRaw(u)}H${W - R + 4}`, stroke: css((u - lo) % stepY ? "grid" : "grid-major"), "stroke-width": (u - lo) % stepY ? 0.6 : 0.9 }));
     for (let u = lo; u <= hi; u += stepY) root.append(svg("text", { x: L - 8, y: yRaw(u) + 4, "text-anchor": "end" }, `${u}°`));
-    const every = (t1 - t0) / 3600 > 20 ? (W < 560 ? 6 : 3) : 2;
+    const every = [2, 3, 6, 12, 24].find((n) => ((W - L - R) * n * 3600) / (t1 - t0) >= 46) ?? 24;       // leave room for each label
     for (let t = Math.ceil(t0 / 3600) * 3600; t <= t1; t += 3600) {
       const hour = Number(clock(t, timezone).slice(0, 2)), major = hour % every === 0;
       root.append(svg("path", { d: arc(flat(t)), fill: "none", stroke: css(major ? "grid-major" : "grid"), "stroke-width": major ? 0.9 : 0.6 }));
@@ -80,12 +80,14 @@ function spark(points) {
 
 const ICON = { normal: "M3 8.5l3.5 3.5L13 4.5", unusual: "M8 2v8M8 13v1.5" }, WORD = { normal: "Normal", unusual: "Unusual reading", insufficient: "Not enough data" };
 const icon = (s) => svg("svg", { width: 16, height: 16, viewBox: "0 0 16 16", "aria-hidden": "true" }, svg("path", { d: ICON[s] ?? "M3 8h10", fill: "none", stroke: "currentColor", "stroke-width": 2.25 }));
-// Just after local midnight there is no reading for the new day yet, so the finished day stays on show.
-const current = (c) => c.today ?? c.yesterday;
+// The market settles after the day ends, so yesterday's alert stays on show today. Just after midnight there is no new day to show yet either.
+const current = (c) => (c.yesterday?.alarm && !c.today?.alarm ? c.yesterday : c.today ?? c.yesterday);
 
+const percent = (p) => (p < 0.01 ? "less than 1%" : `about ${Math.round(p * 100)}%`);
+const expected = (m) => (m?.chance === undefined ? "" : ` An hour or more earlier, the market gave ${percent(m.chance)} to a high in that range or above.`);
 function explain(c) {
   const d = current(c), f = c.fahrenheit;
-  if (d.alarm) return `At ${clock(d.alarm.t, c.timezone)} ${c.station} read ${deg(d.alarm.v, f)} while its neighbours read about ${deg(d.alarm.med, f)}. Without that reading the day’s high would be ${deg(d.alarm.without, f)}.`;
+  if (d.alarm) return `At ${clock(d.alarm.t, c.timezone)} ${c.station} read ${deg(d.alarm.v, f)} while its neighbours read about ${deg(d.alarm.med, f)}.${d.alarm.without === null ? "" : ` Without that reading the day’s high would be ${deg(d.alarm.without, f)}.`}${expected(d.alarm.market)}`;
   return `Every reading that could be checked moved with the neighbours. The high ${d.final ? "was" : "so far is"} ${deg(d.high.v, f)}, at ${clock(d.high.t, c.timezone)}.`;
 }
 
@@ -97,7 +99,7 @@ function station(c) {
   const chev = svg("svg", { class: "chev", width: 12, height: 12, viewBox: "0 0 12 12", "aria-hidden": "true" }, svg("path", { d: "M4 1l5 5-5 5", fill: "none", stroke: "currentColor", "stroke-width": 2 }));
   const btn = h("button", { type: "button", className: "row", data: { "aria-expanded": "false", "aria-controls": id } },
     h("span", {}, h("strong", {}, c.city), h("small", {}, `${c.station} (${c.icao})`)),
-    h("span", { className: "status" }, icon(d.status), WORD[d.status]),
+    h("span", { className: "status" }, icon(d.status), d.alarm?.market?.unlikely ? "Unusual, and unlikely to the market" : WORD[d.status]),
     h("span", {}, `High ${deg(d.high.v, f)}`, h("span", { className: "sub" }, d.final ? "Yesterday, final" : c.today ? "So far today" : "Day just ended")),
     spark(c.points), chev);
   const toggle = (on) => {
@@ -108,7 +110,7 @@ function station(c) {
     const head = h("thead", {}, h("tr", {}, ...["Local time", c.icao, "Neighbours"].map((x) => h("th", { scope: "col" }, x))));
     detail.append(h("p", {}, explain(c)), box, h("p", {}, "Compared with " + c.neighbours.map((n) => `${n.name} (${n.km} km)`).join(", ") + "."),
       h("details", {}, h("summary", {}, "Show the last 24 readings"), h("div", { className: "scroll" }, h("table", {}, head, body))));
-    strip(box, { points: c.points, timezone: c.timezone, fahrenheit: f, name: c.station, alarm: d.alarm, label: `${c.station}, last 36 hours. ${explain(c)} Use the arrow keys to read values.` });
+    strip(box, { points: c.points, timezone: c.timezone, fahrenheit: f, name: c.station, alarm: d.alarm, label: `${c.station}, recent readings. ${explain(c)} Use the arrow keys to read values.` });
   };
   btn.addEventListener("click", () => toggle(detail.hidden));
   li.append(btn, detail);
