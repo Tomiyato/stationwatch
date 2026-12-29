@@ -2,7 +2,7 @@
 
 A market that settles on one thermometer can ask StationWatch before it pays. Verdicts are written to the [Solana Attestation Service](https://attest.solana.com), so any program can read them without trusting a server.
 
-**Status:** built and tested on a local node that runs a copy of the live attestation program. The scheduled job starts recording on devnet as soon as its key is funded and set. Nothing here has been audited, and nothing runs on mainnet.
+**Status:** live on devnet, Solana's test network, since 29 December 2026. The example program is at [`9NA6…3Z4e`](https://explorer.solana.com/address/9NA6KCqCZoyHzE51NQqC4Qo9GkFXScVFZLWWNWTk3Z4e?cluster=devnet); a build from `program/` gives the same bytes. Verdicts of 26 to 28 December were written on the 29th, after those days had ended; each record's transaction shows when. Without its key the scheduled job writes nothing and only lists the records that exist. Nothing here has been audited, and nothing runs on mainnet.
 
 ## The record
 
@@ -27,7 +27,7 @@ A suspicious reading is recorded while the day still runs, with `final` false. W
 ## Check a verdict yourself
 
     npm install
-    node src/verify.js KORD 2026-12-28
+    node src/verify.js LFPB 2026-12-28
 
 This reads the record from Solana and the readings from GitHub, compares the fingerprint and runs the rule again.
 
@@ -49,6 +49,8 @@ On 6 December 2026 one faulty report from Chicago O'Hare said 68 °F on a day wh
 To watch it happen on chain, run the replay. It needs a key with about 0.05 test SOL and uses a registry of its own, so the real one stays clean:
 
     PAUSE=1500 node src/demo.js <key file>
+
+Our own run on devnet: [the verdict](https://explorer.solana.com/address/75LL2hRDVEyPJ47bESJKfU76vQUZAjG9b3DH9tU5bZvX?cluster=devnet), the market on [50 °F](https://explorer.solana.com/address/7YzAbjXSnP4fNGUebcKcEbSKuDy6DAutV1hhwYN6P41L?cluster=devnet) (paid), [62 °F](https://explorer.solana.com/address/C4rXxgXm9RQFrGz6nQ629DaNGRiQmTgwgmT2Q1vKqizB?cluster=devnet) (held) and [70 °F](https://explorer.solana.com/address/JyQbKftxhDwLknGNuBGy1CquojcDFnMrBnCAyYmLuo1?cluster=devnet) (paid).
 
 ## What you have to trust
 

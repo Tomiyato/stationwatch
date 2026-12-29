@@ -5,6 +5,7 @@ import { generateKeyPairSigner } from "@solana/kit";
 import { fund, rpc, skip } from "./local.js";
 import { read, record, setup, wanted } from "../src/record.js";
 import { nonceOf } from "../src/schema.js";
+import { patient } from "../src/rpc.js";
 
 const NOW = Date.UTC(2026, 11, 7, 12) / 1000;
 const alarm = { t: 1796572260, v: 20, med: 9.8, score: 57, limit: 10, without: 10.6, market: { chance: 0.0052 } };
@@ -34,4 +35,10 @@ test("alert, then final verdict, then nothing can change it", { skip }, async ()
 
   const third = await go([line("KORD", "normal")], null); assert.equal(third.written.length, 0); assert.equal((await get()).status, 2);
   const forged = await go([line("KATL", "normal")], null, stranger); assert.equal(forged.written.length, 0); assert.equal(forged.failed.length, 1);
+});
+test("waits and asks again when the node says there were too many requests, and gives up on other errors", async () => {
+  const fail = (statusCode) => Object.assign(new Error("HTTP"), { context: { statusCode } }); let calls = 0;
+  assert.equal(await patient(async () => { if (++calls < 3) throw fail(429); return "ok"; }, 1)({}), "ok"); assert.equal(calls, 3);
+  await assert.rejects(patient(async () => { calls++; throw fail(500); }, 1)({})); assert.equal(calls, 4);
+  await assert.rejects(patient(async () => { throw fail(429); }, 1, 2)({}));
 });

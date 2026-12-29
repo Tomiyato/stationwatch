@@ -62,7 +62,6 @@ jobs:
         env:
           PUBLISHER_KEY: ${{ secrets.SOLANA_PUBLISHER_KEY }}
         run: |
-          if [ -z "$PUBLISHER_KEY" ]; then echo "No publisher key, skipped"; exit 0; fi
           env -u PUBLISHER_KEY npm ci --ignore-scripts --omit=dev --no-audit --no-fund
           node src/sync.js
       - name: Write the API and the alert feed

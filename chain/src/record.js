@@ -39,6 +39,13 @@ export async function record(rpc, authority, publisher, items) {
   return out;
 }
 
+/** Which of these are on chain already. Needs no key. */
+export async function present(rpc, authority, items) {
+  const at = await addresses(authority), spots = await Promise.all(items.map((i) => at.verdict(i.icao, i.day))), have = [];
+  for (let i = 0; i < spots.length; i += 100) have.push(...(await fetchAllMaybeAttestation(rpc, spots.slice(i, i + 100), { commitment: "confirmed" })));
+  return items.filter((_, n) => have[n].exists);
+}
+
 export async function read(rpc, authority, icao, day) {
   const at = await addresses(authority), schema = (await fetchSchema(rpc, at.schema, { commitment: "confirmed" })).data, address = await at.verdict(icao, day);
   const [a] = await fetchAllMaybeAttestation(rpc, [address], { commitment: "confirmed" });
