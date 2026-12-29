@@ -52,6 +52,8 @@ Amsterdam is missing from 2024 because too few of its neighbours reported that y
 
 In 2026, on ordinary days it gives about 4 false final verdicts per station per year (median), at most 9. Counting alerts that appear during the day and are later withdrawn, about 6 days a year have an alert. Before the day ends it catches 84% of single readings raised by 2 °C.
 
+Every false verdict of both years is on the [accuracy page](https://tomiyato.github.io/stationwatch/accuracy.html) with the readings of that day.
+
 What to keep in mind:
 
 - The 2026 data was looked at more than once: each version was chosen on 2025, but with earlier 2026 results known. Single readings raised by 2 °C were caught 70% of the time by the first rule, 77% by `neighbours-2`, 80% by `neighbours-3` and 89% by `neighbours-4`. That is why the 2024 check matters.

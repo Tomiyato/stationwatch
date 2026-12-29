@@ -9,6 +9,7 @@ Needs the downloaded observations in `data/`: `y25_<ICAO>.csv` for 2025, `c_<ICA
 - `train.js`: learn from 2025 and write `src/models.json`.
 - `final.js`: the 2026 test behind the accuracy table.
 - `fetch_year.py`, `coverage.py`, `holdout.js`: download one more year, count how complete it is, and run the finished rule on it. The 2024 output, with every alert, is in `results-2024.txt`.
+- `report.js`: write the data behind the accuracy page, `web/data/accuracy.json` and `accuracy-days.json`. Its totals equal those of `holdout.js`.
 - `market-days.js`, `fetch_prices.py`, `market.js`: list the city-days, download their prices, and measure what the market's expectation adds.
 
 The forecast experiment and the study of alerts during running days are in commit `3311321` (`explore3.js`, `midday.js`, `fetch_forecast.py`).

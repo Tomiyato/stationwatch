@@ -82,3 +82,13 @@ footer p { max-width: 72ch; margin: .25rem 0; }
   .row > :nth-child(3) { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+
+.home { color: inherit; text-decoration: none; } .home:hover { text-decoration: underline; }
+.intro .days { margin-top: 1.5rem; }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 1rem 0; }
+.pick select { min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--grid-major); border-radius: 4px; background: var(--page); color: var(--text); font: inherit; }
+.pick select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.alerts .row { grid-template-columns: minmax(8rem, .9fr) minmax(9rem, 1.2fr) minmax(9rem, 1fr) minmax(9rem, 1fr) 1.25rem; }
+.wide { max-height: none; }
+@media (max-width: 44rem) { .accuracy table { font-size: .875rem; } .accuracy th, .accuracy td { padding-right: .625rem; }
+  .alerts .row { grid-template-columns: 1fr 1fr; } .alerts .row > :nth-child(3) { grid-column: auto; } }

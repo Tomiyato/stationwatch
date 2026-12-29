@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StationWatch: what it catches and what it gets wrong</title>
+<meta name="description" content="Results for each station in 2024 and 2026, and every false verdict with the readings of that day.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F3F8F5'/%3E%3Cpath d='M2 22h10l4-16 4 16h10' fill='none' stroke='%234B2FC4' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand home" href="./"><strong>StationWatch</strong></a>
+  <p><a href="./">Back to today’s stations</a></p>
+</header>
+<main>
+  <section class="intro">
+    <h1>What it catches, and what it gets wrong</h1>
+    <p id="year-text">Loading the results</p>
+    <div class="days" role="group" aria-label="Choose a year" id="years"></div>
+  </section>
+
+  <section aria-labelledby="caught-title" class="accuracy">
+    <h2 id="caught-title">Changes it caught</h2>
+    <p>We raised readings on ordinary days, one day at a time, and counted how often the final verdict was “unusual”. These changes are simulated.</p>
+    <div class="scroll wide"><table id="caught"></table></div>
+  </section>
+
+  <section aria-labelledby="stations-title" class="accuracy">
+    <h2 id="stations-title">Station by station</h2>
+    <p>Stations with the most false verdicts come first. The last two columns show how many single raised readings were caught.</p>
+    <div class="scroll wide"><table id="by-station"></table></div>
+    <p id="station-note"></p>
+  </section>
+
+  <section aria-labelledby="alerts-title">
+    <h2 id="alerts-title">Every “unusual” verdict</h2>
+    <p class="case-text">Nobody checked these thermometers on site. We count a verdict as false unless there is evidence of a fault or tampering, so a few of these may have been real faults.</p>
+    <div class="pick"><label for="station">Station</label><select id="station"></select><span id="count" role="status"></span></div>
+    <ul id="alerts" class="stations alerts"></ul>
+  </section>
+
+  <section aria-labelledby="check-title" class="accuracy">
+    <h2 id="check-title">Check it yourself</h2>
+    <p>The <a href="data/accuracy.json">results</a> and the <a href="data/accuracy-days.json">readings of every flagged day</a> are open files. The <a href="https://github.com/Tomiyato/stationwatch/tree/main/backtest">test scripts</a> are in the repository. The rule was <a href="https://github.com/Tomiyato/stationwatch/commit/5d18c38a36997fe31236357b50808292d5fbab07">committed</a> before the 2024 results were known.</p>
+  </section>
+</main>
+<footer>
+  <p>An unusual reading is not proof of tampering. Sensors fail, and local weather can surprise.</p>
+  <p>Archive readings come from the Iowa Environmental Mesonet.</p>
+</footer>
+<script type="module" src="accuracy.js"></script>
+</body>
+</html>
