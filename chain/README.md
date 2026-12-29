@@ -2,7 +2,7 @@
 
 A market that settles on one thermometer can ask StationWatch before it pays. Verdicts are written to the [Solana Attestation Service](https://attest.solana.com), so any program can read them without trusting a server.
 
-**Status:** live on devnet, Solana's test network, since 29 December 2026. The example program is at [`9NA6…3Z4e`](https://explorer.solana.com/address/9NA6KCqCZoyHzE51NQqC4Qo9GkFXScVFZLWWNWTk3Z4e?cluster=devnet); a build from `program/` gives the same bytes. Verdicts of 26 to 28 December were written on the 29th, after those days had ended; each record's transaction shows when. Without its key the scheduled job writes nothing and only lists the records that exist. Nothing here has been audited, and nothing runs on mainnet.
+**Status:** live on devnet, Solana's test network, since 29 December 2026. The example program is at [`9NA6…3Z4e`](https://explorer.solana.com/address/9NA6KCqCZoyHzE51NQqC4Qo9GkFXScVFZLWWNWTk3Z4e?cluster=devnet); a build from `program/` gives the same bytes. Verdicts of 26 to 28 December were written on the 29th, after those days had ended; each record's transaction shows when. Since then the scheduled job writes each new verdict by itself, minutes after it is final. Nothing here has been audited, and nothing runs on mainnet.
 
 ## The record
 
