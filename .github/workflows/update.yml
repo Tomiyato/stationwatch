@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 12
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Check out saved verdicts
@@ -71,6 +71,12 @@ jobs:
         with:
           path: web
       - id: deploy
+        continue-on-error: true          # GitHub sometimes does not see the page uploaded a moment ago: 5 times in 48 hours
+        uses: actions/deploy-pages@v5
+      - if: ${{ steps.deploy.outcome == 'failure' }}
+        run: sleep 30
+      - id: again
+        if: ${{ steps.deploy.outcome == 'failure' }}
         uses: actions/deploy-pages@v5
 
   # GitHub's own schedule proved unreliable, so every run also starts the next one.
