@@ -18,6 +18,10 @@ test("a final verdict wins over a running alert, and old days are left out", () 
   const list = wanted([line("KORD", "unusual", { settlesAt: 68, alarm }), line("KMIA", "normal"), { ...line("KMIA", "normal"), day: "2026-11-01" }], running, NOW);
   assert.deepEqual(list.map((i) => [i.icao, i.data.final]), [["KORD", true], ["KMIA", true]]);
 });
+test("an instant alert is recorded as not final, under its own rule name", () => {
+  const now = structuredClone(running); now.cities[0].yesterday.alarm.instant = true;
+  assert.deepEqual([running, now].map((x) => wanted([], x, NOW)[0].data).map((d) => [d.rule, d.final, d.settles_at, d.settles_without]), [["neighbours-4", false, 68, 51], ["jump-1", false, 68, 51]]);
+});
 
 test("alert, then final verdict, then nothing can change it", { skip }, async () => {
   const [authority, publisher, stranger] = await Promise.all([generateKeyPairSigner(), generateKeyPairSigner(), generateKeyPairSigner()]);

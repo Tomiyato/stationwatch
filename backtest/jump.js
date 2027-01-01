@@ -7,7 +7,7 @@ import { cutoff } from "./model.js";
 import { JUMP, jump } from "../src/jump.js";
 const url = (f) => new URL(f, import.meta.url), MODELS = JSON.parse(fs.readFileSync(url("../src/models.json"))), mode = process.argv[2] ?? "train", year = { train: 2025, h24: 2024, c: 2026 }[mode];
 const CITY = Object.fromEntries([...CITIES, "Miami", "Denver", "Austin", "Seattle"].map((c) => [AROUND[c].icao, c]));
-// The page refreshes every 15 to 20 minutes, so the reading may be judged before the last neighbours have reported. Every such moment gets a chance to raise a false alert.
+// The page refreshes every few minutes, so the reading may be judged before the last neighbours have reported. Every such moment gets a chance to raise a false alert.
 const LOOKS = [0, 300, 600, 900, 1200], KINDS = [["spike", 2], ["spike", 3], ["spike", 4], ["spike", 5], ["spike", 6], ["hour", 4], ["hour", 6]], all = [];
 const score = (S, d, i) => { let best = null; for (const w of LOOKS) { const j = jump(S, S.near, d, i, S.R[i].t + w); if (j && (!best || j.rise > best.rise)) best = j; } return best; };
 for (const [icao, M] of Object.entries(MODELS)) {

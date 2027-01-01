@@ -17,7 +17,7 @@ export async function setup(rpc, authority, publisher) {
 /** Everything that should be on chain now: finished days, and days still running that already have an unusual reading. */
 export function wanted(verdicts, status, now, keepDays = 4) {
   const list = new Map(), oldest = new Date((now - keepDays * 86400) * 1000).toISOString().slice(0, 10);
-  for (const c of status?.cities ?? []) for (const d of [c.yesterday, c.today]) if (d?.alarm && !d.final) list.set(`${c.icao} ${d.day}`, { icao: c.icao, day: d.day, data: fromRunning(c, d, status.rule.version) });
+  for (const c of status?.cities ?? []) for (const d of [c.yesterday, c.today]) if (d?.alarm && !d.final) list.set(`${c.icao} ${d.day}`, { icao: c.icao, day: d.day, data: fromRunning(c, d, d.alarm.instant ? "jump-1" : status.rule.version) });
   for (const v of verdicts) if (v.day >= oldest) list.set(`${v.icao} ${v.day}`, { icao: v.icao, day: v.day, data: fromFinal(v) });
   return [...list.values()];
 }

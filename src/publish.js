@@ -8,7 +8,7 @@ const iso = (t) => new Date(t * 1000).toISOString().replace(".000Z", "Z"), unitO
 const show = (c, f) => `${(f ? (c * 9) / 5 + 32 : c).toFixed(1).replace(/\.0$/, "")} °${unitOf(f)}`;
 
 /** One reading that looks wrong, in the units the market uses. */
-const alarm = (a, f) => a && { at: iso(a.t), read: bucket(a.v, f), neighbours: bucket(a.med, f), highWithout: a.without === null ? null : bucket(a.without, f), marketChanceBefore: a.market?.chance ?? null };
+const alarm = (a, f) => a && { at: iso(a.t), read: bucket(a.v, f), neighbours: bucket(a.med, f), highWithout: a.without === null ? null : bucket(a.without, f), marketChanceBefore: a.market?.chance ?? null, instant: a.instant === true };
 const day = (icao, d, f, chain) => d && { day: d.day, status: d.status, final: d.final, high: bucket(d.high.v, f), alert: alarm(d.alarm, f), record: chain?.records?.[icao]?.[d.day] ?? null };
 
 export const latest = (status, chain) => ({ updated: iso(status.updated), rule: status.rule.version, network: chain?.network ?? null,
@@ -31,7 +31,7 @@ export function feed(verdicts, status) {
     <title>${xml(`${i.city} (${i.icao}): ${show(i.a.v, i.f)} looks wrong`)}</title>
     <link href="${SITE}"/>
     <updated>${iso(i.t)}</updated>
-    <summary>${xml(`${i.day}. The station read ${show(i.a.v, i.f)} at ${iso(i.a.t).slice(11, 16)} UTC while its neighbours read about ${show(i.a.med, i.f)}.${i.a.without === null ? "" : ` Without that reading the day's high is ${show(i.a.without, i.f)}.`}${i.a.market?.unlikely ? " The market thought such a high unlikely." : ""} ${i.final ? "The day is over, this verdict is final." : "The day is still running, this can change."}`)}</summary>
+    <summary>${xml(`${i.day}. The station read ${show(i.a.v, i.f)} at ${iso(i.a.t).slice(11, 16)} UTC while its neighbours read about ${show(i.a.med, i.f)}.${i.a.without === null ? "" : ` Without that reading the day's high is ${show(i.a.without, i.f)}.`}${i.a.market?.unlikely ? " The market thought such a high unlikely." : ""} ${i.final ? "The day is over, this verdict is final." : i.a.instant ? "This alert came with the newest reading. The next one will confirm or withdraw it." : "The day is still running, this can change."}`)}</summary>
   </entry>`);
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">

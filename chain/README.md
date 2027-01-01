@@ -22,7 +22,7 @@ There is one record per station and local day. Its address follows from the stat
 | `station` | 57 | string | ICAO code |
 | `rule` | 65 | string | Version of the rule |
 
-A suspicious reading is recorded while the day still runs, with `final` false. When the day ends, one transaction replaces it with the final verdict. The recorder never touches a final verdict again.
+A suspicious reading is recorded while the day still runs, with `final` false. An instant alert is recorded the same way, with `rule` set to `jump-1`. When the day ends, one transaction replaces it with the final verdict. The recorder never touches a final verdict again.
 
 ## Check a verdict yourself
 

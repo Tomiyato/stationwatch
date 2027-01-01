@@ -1,0 +1,56 @@
+Instant alert, run once after commit ec04aa0. Goal: at least 80% of spike+4, at most 1.5 false days per station per year.
+
+EHAM no usable days
+rule jump-1, src/jump.js a0369ebf1d34, src/jump-limits.json 48d732f075d8, year 2024, 17 stations
+result: spike+2 45.1%  spike+3 67.6%  spike+4 83.6%  spike+5 89.5%  spike+6 91.8%  hour+4 83.6%  hour+6 91.9% | days with an instant alert 23 of 6214, 1.35 per station per year, worst 5.0
+KLGA 2024-02-27 19:51Z read 11.7, before 7.8, neighbours 11.9, rose 3.3 beyond them, limit 2.8
+KLGA 2024-03-02 20:51Z read 11.7, before 7.8, neighbours 10.6, rose 3.3 beyond them, limit 2.8
+KLGA 2024-03-15 09:51Z read 15.0, before 11.7, neighbours 13.6, rose 3.1 beyond them, limit 2.8
+KLGA 2024-04-11 19:51Z read 15.6, before 12.0, neighbours 13.9, rose 3.9 beyond them, limit 2.8
+KLGA 2024-06-30 20:25Z read 38.3, before 30.6, neighbours 24.4, rose 9.3 beyond them, limit 2.8
+KLAX 2024-12-10 13:53Z read 15.6, before 12.2, neighbours 8.9, rose 4.6 beyond them, limit 2.5
+KORD 2024-05-20 16:51Z read 27.8, before 24.4, neighbours 25.9, rose 2.8 beyond them, limit 2.5
+KSFO 2024-09-23 22:56Z read 30.0, before 24.4, neighbours 31.0, rose 3.2 beyond them, limit 2.5
+KSFO 2024-10-01 22:56Z read 34.4, before 28.3, neighbours 34.2, rose 3.1 beyond them, limit 2.5
+KSFO 2024-10-06 22:56Z read 36.7, before 30.6, neighbours 36.1, rose 3.1 beyond them, limit 2.5
+EDDM 2024-12-06 06:50Z read 8.0, before 5.0, neighbours 7.0, rose 3.0 beyond them, limit 2.5
+LIMC 2024-04-19 02:20Z read 7.0, before 6.0, neighbours 5.0, rose 3.0 beyond them, limit 2.9
+LIMC 2024-09-15 06:50Z read 17.0, before 14.0, neighbours 14.5, rose 3.0 beyond them, limit 2.9
+LIMC 2024-12-16 08:50Z read 6.0, before 2.0, neighbours 2.5, rose 3.0 beyond them, limit 2.9
+CYYZ 2024-04-28 10:00Z read 16.0, before 13.0, neighbours 15.9, rose 3.0 beyond them, limit 2.9
+KDEN 2024-01-07 13:53Z read -1.7, before -5.0, neighbours -4.4, rose 4.2 beyond them, limit 3.1
+KDEN 2024-06-16 09:53Z read 20.6, before 18.3, neighbours 17.5, rose 3.4 beyond them, limit 3.1
+KDEN 2024-11-21 11:53Z read 3.3, before 0.0, neighbours 0.0, rose 4.5 beyond them, limit 3.1
+KDEN 2024-11-28 10:53Z read -5.0, before -8.9, neighbours -7.0, rose 3.5 beyond them, limit 3.1
+KAUS 2024-01-10 14:53Z read 6.1, before 0.6, neighbours 5.2, rose 3.9 beyond them, limit 3.2
+KAUS 2024-04-06 09:53Z read 16.7, before 13.9, neighbours 17.0, rose 5.3 beyond them, limit 3.2
+KAUS 2024-04-11 12:53Z read 15.0, before 14.4, neighbours 11.6, rose 3.3 beyond them, limit 3.2
+KSEA 2024-12-21 12:53Z read 14.4, before 8.9, neighbours 8.9, rose 4.3 beyond them, limit 2.5
+
+no data for KAUS
+no data for KSEA
+rule jump-1, src/jump.js a0369ebf1d34, src/jump-limits.json 48d732f075d8, year 2026, 16 stations
+result: spike+2 44.9%  spike+3 67.9%  spike+4 83.2%  spike+5 89.2%  spike+6 91.0%  hour+4 83.6%  hour+6 91.6% | days with an instant alert 17 of 5749, 1.08 per station per year, worst 7.1
+KLGA 2026-05-18 16:41Z read 30.0, before 25.0, neighbours 31.1, rose 3.8 beyond them, limit 2.8
+KHOU 2026-04-23 14:56Z read 25.0, before 23.3, neighbours 24.4, rose 5.5 beyond them, limit 4.5
+KORD 2026-12-06 15:51Z read 20.0, before 10.0, neighbours 10.0, rose 9.8 beyond them, limit 2.5
+KSFO 2026-03-20 23:56Z read 31.1, before 25.0, neighbours 29.5, rose 5.0 beyond them, limit 2.5
+KSFO 2026-04-05 21:56Z read 26.7, before 21.1, neighbours 26.1, rose 3.3 beyond them, limit 2.5
+KSFO 2026-06-11 19:56Z read 32.2, before 26.1, neighbours 34.0, rose 3.1 beyond them, limit 2.5
+KSFO 2026-07-21 23:56Z read 32.8, before 25.6, neighbours 30.6, rose 6.9 beyond them, limit 2.5
+KSFO 2026-10-03 22:56Z read 31.1, before 25.6, neighbours 32.2, rose 3.1 beyond them, limit 2.5
+KSFO 2026-10-14 21:56Z read 24.4, before 20.0, neighbours 24.4, rose 2.6 beyond them, limit 2.5
+KSFO 2026-11-18 17:56Z read 14.4, before 12.8, neighbours 12.1, rose 2.8 beyond them, limit 2.5
+LIMC 2026-03-28 01:50Z read 8.0, before 7.0, neighbours 4.5, rose 4.0 beyond them, limit 2.9
+CYYZ 2026-04-13 12:00Z read 16.0, before 9.0, neighbours 16.0, rose 4.7 beyond them, limit 2.9
+KATL 2026-03-02 12:52Z read 17.2, before 15.0, neighbours 8.8, rose 3.2 beyond them, limit 2.5
+KMIA 2026-12-15 16:49Z read 28.0, before 26.1, neighbours 22.9, rose 4.1 beyond them, limit 2.5
+KDEN 2026-05-31 12:53Z read 15.0, before 12.8, neighbours 12.3, rose 3.4 beyond them, limit 3.1
+LFPG 2026-04-06 17:00Z read 21.0, before 18.0, neighbours 17.0, rose 3.0 beyond them, limit 2.5
+LFPG 2026-04-15 19:30Z read 22.0, before 18.0, neighbours 16.0, rose 5.2 beyond them, limit 2.5
+
+First alert in the four known real cases (UTC):
+LFPG 2026-04-06 instant [["17:00",21,"3.0"]] | main rule with the report of 17:30
+LFPG 2026-04-15 instant [["19:30",22,"5.2"]] | main rule with the report of 20:00
+KLGA 2024-06-30 instant [["20:51",38.33,"7.2"]] | main rule with the report of 21:51
+KORD 2026-12-06 instant [["15:51",20,"9.4"]] | main rule with the report of 16:51

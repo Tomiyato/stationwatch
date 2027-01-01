@@ -23,7 +23,7 @@ function onChain(c) {
 }
 function explain(c) {
   const d = current(c), f = c.fahrenheit;
-  if (d.alarm) return `At ${clock(d.alarm.t, c.timezone)} ${c.station} read ${deg(d.alarm.v, f)} while its neighbours read about ${deg(d.alarm.med, f)}.${d.alarm.without === null ? "" : ` Without that reading the day’s high would be ${deg(d.alarm.without, f)}.`}${expected(d.alarm.market)}`;
+  if (d.alarm) return `At ${clock(d.alarm.t, c.timezone)} ${c.station} read ${deg(d.alarm.v, f)} while its neighbours read about ${deg(d.alarm.med, f)}.${d.alarm.without === null ? "" : ` Without that reading the day’s high would be ${deg(d.alarm.without, f)}.`}${expected(d.alarm.market)}${d.alarm.instant ? " This is an instant alert: the next reading will confirm or withdraw it." : ""}`;
   return `Every reading that could be checked moved with the neighbours. The high ${d.final ? "was" : "so far is"} ${deg(d.high.v, f)}, at ${clock(d.high.t, c.timezone)}.`;
 }
 
@@ -35,7 +35,7 @@ function station(c) {
   const chev = svg("svg", { class: "chev", width: 12, height: 12, viewBox: "0 0 12 12", "aria-hidden": "true" }, svg("path", { d: "M4 1l5 5-5 5", fill: "none", stroke: "currentColor", "stroke-width": 2 }));
   const btn = h("button", { type: "button", className: "row", data: { "aria-expanded": "false", "aria-controls": id } },
     h("span", {}, h("strong", {}, c.city), h("small", {}, `${c.station} (${c.icao})`)),
-    h("span", { className: "status" }, icon(d.status), d.alarm?.market?.unlikely ? "Unusual, and unlikely to the market" : WORD[d.status]),
+    h("span", { className: "status" }, icon(d.status), d.alarm?.instant ? "Sudden jump, waiting for the next reading" : d.alarm?.market?.unlikely ? "Unusual, and unlikely to the market" : WORD[d.status]),
     h("span", {}, `High ${deg(d.high.v, f)}`, h("span", { className: "sub" }, d.final ? "Yesterday, final" : c.today ? "So far today" : "Day just ended")),
     spark(c.points), chev);
   const toggle = (on) => {

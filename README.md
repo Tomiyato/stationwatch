@@ -23,7 +23,7 @@ A reading is unusual when all three are true:
 2. It is further above what the neighbours suggest than ordinary readings are at this station. This counts how the reading moved compared with the hours around it, and how high the day got compared with the neighbours' own highs. Both expectations come from small regressions per station, learned on 2025.
 3. It moved at least 2 °C away from the plain middle value of the neighbours. Without this, sudden weather that every station feels could raise an alert.
 
-Readings after the suspicious one count too, so an alert usually comes about an hour later. While the day is running the rule asks for a clearer signal, and the comparison of highs counts only from 15:00 local time. The verdict is final once the local day is over. There is no verdict with fewer than four neighbours reporting within 80 km, or without enough past readings to learn from.
+Readings after the suspicious one count too, so this rule's alert comes with the next report, half an hour to an hour later. Extreme jumps are flagged sooner, see [Instant alerts](#instant-alerts). While the day is running the rule asks for a clearer signal, and the comparison of highs counts only from 15:00 local time. The verdict is final once the local day is over. There is no verdict with fewer than four neighbours reporting within 80 km, or without enough past readings to learn from.
 
 ## Accuracy
 
@@ -67,6 +67,28 @@ What to keep in mind:
 
 We also tried a weather forecast issued a day ahead (Open-Meteo). On 2025 it added about 1 percentage point, because the neighbours already explain the weather, so it is not used. The experiment is in commit [`3311321`](https://github.com/Tomiyato/stationwatch/commit/3311321).
 
+## Instant alerts
+
+`src/jump.js` (rule `jump-1`) looks at the newest reading as soon as it arrives. It raises an alert when that reading set a new high for the day and rose further than every one of its neighbours did, by more than the station's limit (2.5 to 4.5 °C). The rise is measured against the previous reading and against the last three hours; the smaller of the two counts. The next report confirms the alert through the main rule, or it is withdrawn. Final verdicts never depend on it.
+
+The limits come from 2025 only. Rule, test and goal were [committed](https://github.com/Tomiyato/stationwatch/commit/ec04aa0) before it ran on the other years, and nothing was adjusted afterwards:
+
+| | 2026, 16 stations | 2024, 17 stations |
+|---|---|---|
+| One reading +4 °C (goal: at least 80%) | 83% | 84% |
+| One reading +3 °C | 68% | 68% |
+| One reading +2 °C | 45% | 45% |
+| Days with an instant alert per station per year, real cases included (goal: at most 1.5) | 1.1 | 1.4 |
+| Worst station | 7, San Francisco | 5, New York |
+
+- Both years had been used for the main rule before, so the known real cases were known too. The limits were not fitted to them.
+- In the four known real cases the instant alert comes with the wrong report itself: 30 minutes earlier in Paris, an hour earlier in Chicago and New York.
+- In San Francisco the sea breeze can hold the airport cool while the towns around it are warm. When it stops, the airport catches up in one step, and that looks like a jump.
+- The archive includes special reports, which the live page skips. Every alert of the test is listed in `backtest/results-jump.txt`.
+- Reports reach the weather service 2 to 8 minutes after the reading, and the page updates about every 11 minutes. Expect an instant alert within about 20 minutes of the reading.
+
+Each alert is written down with the time it was first raised, in `alerts.jsonl` on the `data` branch, including alerts that were withdrawn later.
+
 ## What the market expected
 
 When a reading is unusual, StationWatch looks up the Polymarket prices from an hour earlier and adds up the chance given to that reading's range and everything above it. Below 5%, the alert is marked as unlikely to the market.
@@ -88,7 +110,7 @@ When a reading is unusual, StationWatch looks up the Polymarket prices from an h
 
 ### Chicago, 6 December 2026
 
-At 15:51 UTC O'Hare reported `10/09 A5959 ... T02000089`: 10 °C in the body, 20.0 °C in the group that settles the market, and an impossible pressure. Reports before and after said 10 °C, and so did the neighbours. The price of "62 °F or higher" was 0.05% before, 99.5% at 16:30 and 1.4% at 17:10. The market settled on 50-51 °F. The rule scores this day 57 against a threshold of 10. Live, the alert would have come with the next routine report at 16:51, after the price had already moved.
+At 15:51 UTC O'Hare reported `10/09 A5959 ... T02000089`: 10 °C in the body, 20.0 °C in the group that settles the market, and an impossible pressure. Reports before and after said 10 °C, and so did the neighbours. The price of "62 °F or higher" was 0.05% before, 99.5% at 16:30 and 1.4% at 17:10. The market settled on 50-51 °F. The rule scores this day 57 against a threshold of 10. The main rule alone would have raised the alert with the next routine report at 16:51, after the price had already moved. The instant alert, added in January 2027, would have come with the 15:51 report.
 
 ## Use it from another program
 
@@ -105,6 +127,7 @@ No key is needed. Programs on Solana read the records described in [`chain/`](ch
 | Path | What it is |
 |---|---|
 | `src/rule.js` | The rule |
+| `src/jump.js` | The instant alert for extreme jumps |
 | `src/market.js` | What the market expected before an unusual reading |
 | `src/models.json` | What the rule learned about each station |
 | `src/detector.js` | The first rule, kept for comparison |
@@ -113,7 +136,7 @@ No key is needed. Programs on Solana read the records described in [`chain/`](ch
 | `chain/` | Records verdicts on Solana; example market that holds disputed payouts |
 | `web/` | The page |
 | `backtest/` | The study behind the accuracy table |
-| `.github/workflows/update.yml` | Refreshes the page about every 15 to 20 minutes; each run starts the next |
+| `.github/workflows/update.yml` | Refreshes the page about every 11 minutes; each run starts the next |
 
 Finished days are recorded on the [`data` branch](https://github.com/Tomiyato/stationwatch/tree/data): `verdicts.jsonl` has one line per station and day with a hash of the readings used, and `evidence/` has the readings themselves, from 3 hours before the day to the first reading after it.
 

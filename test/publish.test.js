@@ -10,7 +10,7 @@ const done = { icao: "KORD", city: "Chicago", day: "2026-12-06", status: "unusua
 
 test("the API speaks the market's units and links the on-chain record", () => {
   const s = latest(status, { network: "devnet", records: { KORD: { "2026-12-06": "ADDRESS" } } }).stations;
-  assert.deepEqual(s[0].today, { day: "2026-12-06", status: "unusual", final: false, high: 68, alert: { at: "2026-12-06T15:51:00Z", read: 68, neighbours: 50, highWithout: 51, marketChanceBefore: 0.0052 }, record: "ADDRESS" });
+  assert.deepEqual(s[0].today, { day: "2026-12-06", status: "unusual", final: false, high: 68, alert: { at: "2026-12-06T15:51:00Z", read: 68, neighbours: 50, highWithout: 51, marketChanceBefore: 0.0052, instant: false }, record: "ADDRESS" });
   assert.equal(s[1].today, null); assert.equal(latest(status, null).stations[0].today.record, null);
 });
 
@@ -25,3 +25,9 @@ test("the feed keeps one entry per station and day, and the final verdict replac
 });
 
 test("text in the feed is escaped", () => { assert.ok(feed([{ ...done, city: "A & <B>" }], { ...status, cities: [] }).includes("A &amp; &lt;B&gt;")); });
+
+test("an instant alert is marked in the API and the feed says it still waits", () => {
+  const now = structuredClone(status); now.cities[0].today.alarm.instant = true;
+  assert.equal(latest(now, null).stations[0].today.alert.instant, true);
+  assert.ok(feed([], now).includes("The next one will confirm or withdraw it"));
+});
