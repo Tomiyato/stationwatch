@@ -21,9 +21,9 @@ export function load(files, icao, zone, ids) {
   const own = icao[0] === "K" ? icao.slice(1) : icao, sort = (m) => [...m].sort((a, b) => a[0] - b[0]);
   const me = sort(all.get(own) ?? new Map()); all.delete(own);
   ids ??= [...all.keys()].filter((k) => all.get(k).size > 1000).sort();
-  const S = prepare({ readings: me, near: ids.map((k) => sort(all.get(k) ?? new Map())), localDay: dayFormatter(zone), localHour: hourFormatter(zone), fahrenheit: icao[0] === "K" });
+  const near = ids.map((k) => sort(all.get(k) ?? new Map())), S = prepare({ readings: me, near, localDay: dayFormatter(zone), localHour: hourFormatter(zone), fahrenheit: icao[0] === "K" });
   const days = S.days.filter((d) => { let n = 0; for (let i = d.from; i < d.to; i++) n += S.R[i].med !== null; return d.to < S.R.length && n >= 12; });
-  return { ...S, icao, ids, days };
+  return { ...S, near, icao, ids, days };
 }
 
 /** Statistics for reading i, given the (possibly altered) values V. null = cannot be judged. */
